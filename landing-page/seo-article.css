@@ -1,0 +1,38 @@
+/* Standalone styles for the Vietnamese privacy guide. */
+.seo-article-page{background:#08090c;color:#f3f4f7}
+.seo-article-page .seo-article-wrap{width:min(840px,calc(100% - 40px));margin:0 auto;padding:34px 0 88px}
+.seo-article-page .seo-breadcrumbs{display:flex;gap:10px;align-items:center;color:#9ba0ad;font-size:14px;margin:4px 0 34px}
+.seo-article-page a{color:#77b7ff;text-underline-offset:3px}
+.seo-article-page .seo-breadcrumbs a{color:#b4bac7}
+.seo-article-page .seo-article-header{max-width:760px;margin-bottom:28px}
+.seo-article-page .seo-kicker{color:#8fc3ff;font-size:13px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;margin:0 0 12px}
+.seo-article-page h1{font-size:clamp(34px,6vw,58px);line-height:1.08;letter-spacing:-.045em;margin:0 0 20px;color:#f6f7fa}
+.seo-article-page .seo-article-lead{font-size:clamp(18px,2.5vw,21px);line-height:1.65;color:#d0d4dd;margin:0 0 18px}
+.seo-article-page .seo-byline{font-size:14px;color:#9ba0ad;margin:0}
+.seo-article-page .seo-takeaway,.seo-article-page .seo-note{padding:20px 22px;border:1px solid #303744;border-radius:16px;background:#11151c;color:#e4e7ed;line-height:1.75;margin:28px 0}
+.seo-article-page article section{margin:48px 0}
+.seo-article-page article h2{font-size:clamp(24px,4vw,34px);line-height:1.2;letter-spacing:-.025em;color:#f3f4f7;margin:0 0 16px}
+.seo-article-page article p,.seo-article-page article li{font-size:17px;line-height:1.8;color:#c7ccd5}
+.seo-article-page article p{margin:0 0 16px}
+.seo-article-page .seo-table-wrap{overflow-x:auto;margin:24px 0;border:1px solid #343b48;border-radius:14px}
+.seo-article-page table{width:100%;border-collapse:collapse;min-width:640px;background:#0d1117}
+.seo-article-page th,.seo-article-page td{padding:14px 16px;border-bottom:1px solid #2c333e;text-align:left;vertical-align:top;font-size:15px;line-height:1.6;color:#d5d9e0}
+.seo-article-page thead th{background:#171d26;color:#f4f6f9;font-weight:650}
+.seo-article-page tbody th{width:20%;color:#f0f2f6;font-weight:600}
+.seo-article-page tbody tr:last-child th,.seo-article-page tbody tr:last-child td{border-bottom:0}
+.seo-article-page .seo-steps{padding-left:24px}
+.seo-article-page .seo-steps li{padding-left:5px;margin:0 0 12px}
+.seo-article-page .seo-faq details{padding:18px 0;border-bottom:1px solid #2b313a}
+.seo-article-page .seo-faq summary{font-size:17px;font-weight:620;line-height:1.55;color:#f0f2f6;cursor:pointer}
+.seo-article-page .seo-faq details p{padding:12px 0 0;margin:0}
+.seo-article-page .seo-article-cta{padding:30px;border:1px solid #343b48;border-radius:18px;background:linear-gradient(135deg,#141b26,#0d1117);margin-top:56px}
+.seo-article-page .seo-article-cta h2{margin:0 0 12px}
+.seo-article-page .seo-article-cta p{margin-bottom:20px}
+.seo-article-page footer{margin-top:0}
+@media(max-width:700px){
+  .seo-article-page .seo-article-wrap{width:min(100% - 32px,840px);padding-top:24px}
+  .seo-article-page .seo-breadcrumbs{margin-bottom:26px}
+  .seo-article-page article section{margin:38px 0}
+  .seo-article-page .seo-takeaway,.seo-article-page .seo-note{padding:16px}
+  .seo-article-page .seo-article-cta{padding:22px}
+}
