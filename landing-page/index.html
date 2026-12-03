@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08090c">
+  <meta name="theme-color" content="#F9FAFB">
   <title>Glance: Phần mềm chống nhìn trộm màn hình Mac &amp; Windows</title>
   <meta name="description" content="Glance tự động làm mờ màn hình khi bạn quay đầu hoặc rời bàn, giúp bảo vệ thông tin ở nơi công cộng. Miễn phí cho macOS và Windows; camera xử lý trên thiết bị.">
   <meta name="author" content="Dai Chung Hy">
@@ -18,7 +18,7 @@
   <meta property="og:url" content="https://glance-privacy.vercel.app/">
   <meta property="og:title" content="Glance: Phần mềm chống nhìn trộm màn hình Mac &amp; Windows">
   <meta property="og:description" content="Tự động làm mờ màn hình khi bạn quay đầu hoặc rời bàn. Miễn phí cho macOS và Windows; camera xử lý trên thiết bị.">
-  <meta property="og:image" content="https://glance-privacy.vercel.app/assets/product/macbook-front.webp">
+  <meta property="og:image" content="https://glance-privacy.vercel.app/assets/product/og-glance.jpg">
   <meta property="og:locale" content="vi_VN">
 
   <!-- Twitter Card -->
@@ -28,7 +28,7 @@
   <meta name="twitter:url" content="https://glance-privacy.vercel.app/">
   <meta name="twitter:title" content="Glance: Phần mềm chống nhìn trộm màn hình Mac &amp; Windows">
   <meta name="twitter:description" content="Tự động làm mờ màn hình khi bạn quay đầu hoặc rời bàn. Miễn phí cho macOS và Windows; camera xử lý trên thiết bị.">
-  <meta name="twitter:image" content="https://glance-privacy.vercel.app/assets/product/macbook-front.webp">
+  <meta name="twitter:image" content="https://glance-privacy.vercel.app/assets/product/og-glance.jpg">
 
   <!-- Favicon & Icons & Manifest -->
   <link rel="icon" href="assets/product/glance-icon.png" type="image/png">
@@ -39,9 +39,10 @@
   <link rel="preload" as="image" href="assets/product/macbook-front.webp" type="image/webp" fetchpriority="high">
 
   <!-- Stylesheet & Scripts -->
-  <link rel="stylesheet" href="styles.css?v=1.19.0">
-  <script src="script.js?v=1.16.0" defer></script>
-  <script src="download-support.js?v=3" defer></script>
+  <link rel="stylesheet" href="styles.css?v=1.20.2">
+  <script src="analytics.js?v=1" defer></script>
+  <script src="script.js?v=1.16.1" defer></script>
+  <script src="download-support.js?v=4" defer></script>
 
   <!-- Structured Data: SoftwareApplication, FAQPage, Organization, WebSite, BreadcrumbList -->
   <script type="application/ld+json">
@@ -185,6 +186,7 @@
         <a href="#comparison">So sánh</a>
         <a href="#updates">Cập nhật</a>
         <a href="#faq">Hỏi đáp</a>
+        <a href="ung-ho.html">Ủng hộ</a>
       </nav>
       <a class="button small" href="#download" data-smart-download>Tải về</a>
     </div>
@@ -193,20 +195,19 @@
   <main id="overview">
     <section class="hero" id="hero">
       <div class="hero-copy">
-        <h1 class="hero-heading">
-          <span class="product-name">Glance — Ứng dụng chống nhìn trộm màn hình cho Mac &amp; Windows</span>
-          <span class="hero-title">Làm việc riêng tư</span>
-        </h1>
-        <p class="intro">Tự động làm mờ màn hình khi bạn quay đầu hoặc rời bàn. Bảo vệ thông tin nhạy cảm ở quán cafe, văn phòng mở và nơi công cộng.</p>
+        <h1>Làm việc riêng tư.</h1>
         <div class="actions">
-          <a class="button" href="#download" data-smart-download>Tải về miễn phí</a>
-          <a class="text-link" href="#highlights">Tìm hiểu Glance <span aria-hidden="true">↓</span></a>
+          <a class="button" href="#download" data-smart-download>Tải miễn phí</a>
+          <a class="text-link" href="#highlights">Cách hoạt động <span aria-hidden="true">↓</span></a>
         </div>
+        <p class="hero-meta">macOS 13+ · Windows 10/11 · Mã nguồn mở MIT</p>
       </div>
       <div class="hero-art" id="hero-art">
-        <div class="hero-photo-wrap">
-          <img class="hero-photo" src="assets/product/macbook-front.webp" alt="Ứng dụng bảo vệ màn hình chống nhìn trộm Glance trên MacBook Pro" width="1400" height="739" fetchpriority="high">
-          <img class="hero-photo hero-photo-blur" src="assets/product/macbook-front.webp" alt="" width="1400" height="739" aria-hidden="true">
+        <div class="hero-stage">
+          <div class="hero-photo-wrap">
+            <img class="hero-photo" src="assets/product/macbook-front.webp" alt="Ứng dụng bảo vệ màn hình chống nhìn trộm Glance trên MacBook Pro" width="1400" height="739" fetchpriority="high">
+            <img class="hero-photo hero-photo-blur" src="assets/product/macbook-front.webp" alt="" width="1400" height="739" aria-hidden="true">
+          </div>
         </div>
       </div>
     </section>
@@ -352,7 +353,7 @@
           </div>
 
           <div class="feature-art art-call" aria-hidden="true">
-            <div class="call-story"><div class="call-screen"><img src="assets/product/facetime-call-apple.png" alt="" loading="lazy"><div class="call-screen-veil"></div></div><div class="story-status"><i></i><span>Glance tạm ngừng làm mờ</span></div></div>
+            <div class="call-story"><div class="call-screen"><img src="assets/product/facetime-call-apple.webp" width="1144" height="944" alt="" loading="lazy"><div class="call-screen-veil"></div></div><div class="story-status"><i></i><span>Glance tạm ngừng làm mờ</span></div></div>
           </div>
           <div class="feature-art art-align" aria-hidden="true">
             <div class="align-story"><div class="align-reticle"><div class="align-person"><svg viewBox="0 0 160 180"><circle cx="80" cy="58" r="33"/><path d="M25 165c2-40 23-61 55-61s53 21 55 61"/></svg></div><span class="align-cross"></span></div><div class="align-panel"><span>Nhìn thẳng vào màn hình</span><strong>Calibrate Center</strong><span class="align-check">✓ &nbsp; Hướng nhìn thẳng · 0°</span></div></div>
@@ -452,30 +453,32 @@
       </div>
     </section>
 
-    <section class="comparison dark" id="comparison" aria-labelledby="comparison-title">
+    <section class="comparison" id="comparison" aria-labelledby="comparison-title">
       <div class="wrap">
         <div class="section-intro"><h2 id="comparison-title">Glance và Miếng dán chống nhìn trộm</h2></div>
-        <p class="comparison-lead">Giải pháp phần mềm thông minh thay thế miếng dán lọc sáng vật lý truyền thống.</p>
-        <p class="comparison-guide">Bạn đang chọn giữa miếng dán và phần mềm tự làm mờ? <a href="bao-ve-man-hinh-macbook.html">Đọc hướng dẫn bảo vệ màn hình MacBook ở nơi công cộng</a>.</p>
         <div class="comparison-grid">
           <div class="comparison-card comp-physical">
-            <span class="comp-badge">Miếng dán vật lý</span>
-            <h3>Miếng dán chống nhìn trộm</h3>
+            <div class="comp-head">
+              <strong>Miếng dán vật lý</strong>
+              <span class="comp-price">400.000đ–1.000.000đ</span>
+            </div>
             <ul>
               <li class="comp-neg">Làm giảm độ sáng và độ tương phản màn hình Retina</li>
               <li class="comp-neg">Nguy cơ cấn vỡ màn hình MacBook khi gập máy</li>
-              <li class="comp-neg">Bất tiện: Phải tháo ra lắp vào thường xuyên</li>
-              <li class="comp-neg">Tốn chi phí mua sắm phụ kiện (400.000đ – 1.000.000đ)</li>
+              <li class="comp-neg">Bất tiện khi phải tháo ra lắp vào thường xuyên</li>
+              <li class="comp-neg">Tốn chi phí mua phụ kiện cho từng kích thước máy</li>
             </ul>
           </div>
           <div class="comparison-card comp-glance">
-            <span class="comp-badge highlight">Phần mềm Glance</span>
-            <h3>Glance Screen Privacy</h3>
+            <div class="comp-head">
+              <strong>Glance</strong>
+              <span class="comp-price">0đ · Miễn phí</span>
+            </div>
             <ul>
               <li class="comp-pos">Giữ nguyên 100% độ sáng và màu sắc Retina khi nhìn thẳng</li>
-              <li class="comp-pos">Tự động làm mờ tức thì chỉ khi bạn quay đầu hoặc rời máy</li>
+              <li class="comp-pos">Tự động làm mờ tức thì khi bạn quay đầu hoặc rời máy</li>
               <li class="comp-pos">Không chạm vào phần cứng, an toàn tuyệt đối cho màn hình</li>
-              <li class="comp-pos">Hoàn toàn miễn phí, cài đặt và sử dụng chỉ trong 1 phút</li>
+              <li class="comp-pos">Cài đặt và sử dụng trong 1 phút, không cần tài khoản</li>
             </ul>
           </div>
         </div>
@@ -486,25 +489,32 @@
       <div class="wrap">
         <img class="download-icon" src="assets/product/glance-icon.png" alt="Biểu tượng ứng dụng Glance Screen Privacy" width="82" height="82" loading="lazy">
         <h2 id="download-title">Tải Glance</h2>
-        <p class="requirements">Glance miễn phí. Bạn không cần thanh toán để sử dụng.</p>
         <div class="download-options">
-          <a class="button download-mac" href="assets/product/Glance-macOS-1.0.2.zip" download>Tải cho Mac (Apple Silicon &amp; Intel)</a>
-          <a class="button download-windows" href="https://github.com/daichunghy/Glance/releases/download/v1.0.2/Glance-Windows.zip" download>Tải cho Windows</a>
+          <a class="button download-mac" href="/assets/product/Glance-macOS-1.0.2.zip" download>Tải cho Mac (Apple Silicon &amp; Intel)</a>
+          <a class="button download-windows" href="/assets/product/Glance-Windows.zip" download>Tải cho Windows</a>
         </div>
         <p class="requirements" id="download-requirements">Mac · macOS 13 trở lên · Apple Silicon &amp; Intel</p>
+        <div class="support-strip" aria-label="Ủng hộ phát triển Glance">
+          <div class="support-strip-copy">
+            <strong>Dùng thấy ổn? Mời mình ly cà phê</strong>
+            <span>PayOS VietQR tự động · <span class="tabular-nums">10.000đ – 100.000đ</span></span>
+          </div>
+          <a class="button secondary support-strip-cta" href="ung-ho.html">Ủng hộ qua PayOS →</a>
+        </div>
         <div class="install-guides" aria-label="Hướng dẫn cài đặt">
           <details class="install-card" open>
             <summary>Cài đặt trên Mac</summary>
-            <div class="install-visual mac-install-visual" aria-hidden="true"><div class="install-file"><img src="assets/product/glance-icon.png" alt="Biểu tượng Glance.app"><span>Glance.app</span></div><svg viewBox="0 0 60 20"><path d="M2 10h50m-7-7 7 7-7 7"/></svg><div class="install-folder"><div><span>⌘</span></div><span>Ứng dụng</span></div></div>
+            <div class="install-visual mac-install-visual" aria-hidden="true"><div class="install-file"><img src="assets/product/glance-icon.png" width="72" height="72" alt="Biểu tượng Glance.app"><span>Glance.app</span></div><svg viewBox="0 0 60 20"><path d="M2 10h50m-7-7 7 7-7 7"/></svg><div class="install-folder"><div><span>⌘</span></div><span>Ứng dụng</span></div></div>
             <ol>
-              <li>Mở tệp <strong>Glance-macOS-1.0.2.zip</strong> trong thư mục Tải về.</li>
-              <li>Kéo <strong>Glance.app</strong> vào thư mục <strong>Ứng dụng</strong> và mở ứng dụng.</li>
-              <li>Nếu macOS báo không thể xác minh, đóng cảnh báo. Vào <strong>Cài đặt hệ thống → Quyền riêng tư &amp; Bảo mật</strong> và chọn <strong>Vẫn mở</strong> bên cạnh thông báo về Glance.</li>
-              <li>Xác nhận bằng mật khẩu hoặc Touch ID nếu được yêu cầu. Mở Glance và cho phép truy cập camera nếu bạn dùng chế độ camera.</li>
+              <li>Mở <strong>Glance-macOS-1.0.2.zip</strong> trong thư mục Tải về và kéo <strong>Glance.app</strong> vào <strong>Ứng dụng</strong>.</li>
+              <li><strong>Mở lần đầu trên macOS:</strong> nếu hệ thống hỏi xác minh, vào <strong>Cài đặt hệ thống → Quyền riêng tư &amp; Bảo mật → Vẫn mở</strong>, rồi cấp quyền Camera.</li>
             </ol>
-            <a class="apple-guide-visual" href="https://support.apple.com/vi-vn/102445" target="_blank" rel="noopener noreferrer"><img src="assets/product/macos-open-anyway-apple.png" alt="Cài đặt Quyền riêng tư và Bảo mật trên macOS, với nút Vẫn mở. Hình của Apple." loading="lazy"><span>Xem hướng dẫn từ Apple ↗</span></a>
-            <a class="apple-guide-visual" href="https://support.apple.com/vi-vn/guide/mac-help/mchlf6d108da/mac" target="_blank" rel="noopener noreferrer"><img src="assets/product/macos-camera-apple.png" alt="Cài đặt quyền truy cập camera trên macOS. Hình của Apple." loading="lazy"><span>Xem cách cấp quyền camera ↗</span></a>
-            <p class="install-note">Bản Mac chưa được Apple xác minh. Chỉ tiếp tục khi bạn tin tưởng nguồn tải và tệp không bị thay đổi. Nếu macOS báo ứng dụng bị hỏng hoặc có phần mềm độc hại, đừng mở tệp.</p>
+            <div class="trust-anchor">
+              <span>0% Telemetry · Xử lý 100% trên máy</span>
+              <a href="https://github.com/daichunghy/Glance" target="_blank" rel="noopener noreferrer">Mã nguồn mở MIT trên GitHub ↗</a>
+            </div>
+            <a class="apple-guide-visual" href="https://support.apple.com/vi-vn/102445" target="_blank" rel="noopener noreferrer"><img src="assets/product/macos-open-anyway-apple.webp" width="1430" height="1100" alt="Cài đặt Quyền riêng tư và Bảo mật trên macOS, với nút Vẫn mở. Hình của Apple." loading="lazy"><span>Xem hướng dẫn từ Apple ↗</span></a>
+            <a class="apple-guide-visual" href="https://support.apple.com/vi-vn/guide/mac-help/mchlf6d108da/mac" target="_blank" rel="noopener noreferrer"><img src="assets/product/macos-camera-apple.png" width="934" height="450" alt="Cài đặt quyền truy cập camera trên macOS. Hình của Apple." loading="lazy"><span>Xem cách cấp quyền camera ↗</span></a>
           </details>
           <details class="install-card windows-install-card" open>
             <summary>Cài đặt trên Windows</summary>
@@ -523,7 +533,7 @@
       </div>
     </section>
 
-    <section class="updates dark" id="updates" aria-labelledby="updates-title">
+    <section class="updates" id="updates" aria-labelledby="updates-title">
       <div class="wrap">
         <div class="updates-header">
           <h2 id="updates-title">Cập nhật phiên bản</h2>
@@ -622,6 +632,7 @@
       </div>
       <div class="footer-contact">
         <a href="bao-ve-man-hinh-macbook.html">Cách chống nhìn trộm màn hình MacBook</a>
+        <a href="bao-ve-man-hinh-windows.html">Cách chống nhìn trộm màn hình Windows</a>
         <a href="cap-nhat.html">Nhật ký cập nhật</a>
         <a href="ung-ho.html">Ủng hộ dự án</a>
         <a href="mailto:daichunghy@gmail.com">daichunghy@gmail.com</a>

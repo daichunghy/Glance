@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08090c">
+  <meta name="theme-color" content="#F9FAFB">
   <title>Anh Chị dùng Ok ủng hộ em ly cà phê ☕ — Glance</title>
   <meta name="description" content="Glance hoàn toàn miễn phí. Nếu app hay và thú vị bạn có thể ủng hộ mình để tiếp tục phát triển nha ☕💙">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://glance-privacy.vercel.app/ung-ho.html">
   <link rel="icon" href="assets/product/glance-icon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/product/glance-icon.png">
@@ -16,16 +16,21 @@
   <meta property="og:url" content="https://glance-privacy.vercel.app/ung-ho.html">
   <meta property="og:title" content="Anh Chị dùng Ok ủng hộ em ly cà phê ☕ — Glance">
   <meta property="og:description" content="Glance hoàn toàn miễn phí. Nếu app hay và thú vị bạn có thể ủng hộ mình để tiếp tục phát triển nha ☕💙">
-  <meta property="og:image" content="https://glance-privacy.vercel.app/assets/product/glance-icon.png">
+  <meta property="og:image" content="https://glance-privacy.vercel.app/assets/product/og-glance.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Anh Chị dùng Ok ủng hộ em ly cà phê ☕ — Glance">
+  <meta name="twitter:description" content="Glance hoàn toàn miễn phí. Nếu app hay và thú vị bạn có thể ủng hộ mình để tiếp tục phát triển nha ☕💙">
+  <meta name="twitter:image" content="https://glance-privacy.vercel.app/assets/product/og-glance.jpg">
 
   <!-- Preload Mascot Sprite -->
   <link rel="preload" as="image" href="assets/product/glance-scrub-sprite.webp" type="image/webp">
 
-  <!-- Apple Design System Stylesheet from Homepage -->
-  <link rel="stylesheet" href="styles.css?v=1.19.0">
-  <link rel="stylesheet" href="donation.css?v=9">
+  <!-- Swiss Minimalist Design System Stylesheet -->
+  <link rel="stylesheet" href="styles.css?v=1.20.2">
+  <link rel="stylesheet" href="donation.css?v=10">
+  <script src="analytics.js?v=1" defer></script>
 </head>
-<body class="dark apple-theme">
+<body class="swiss-theme">
 
   <!-- HOMEPAGE APPLE PRODUCT NAVBAR -->
   <header class="product-nav">
@@ -74,25 +79,20 @@
         </div>
       </section>
 
-      <!-- RIGHT COLUMN: APPLE PRO SUPPORT CARD -->
+      <!-- RIGHT COLUMN: SWISS MINIMALIST SUPPORT CARD -->
       <section class="content-column">
         <div class="support-card-apple">
-          <span class="product-name">Glance Support</span>
-          <h1 class="hero-title support-heading">
+          <h1 class="support-heading">
             Anh Chị dùng Ok,<br>ủng hộ em ly cà phê
           </h1>
-          <p class="intro support-intro">
-            Glance hoàn toàn miễn phí. Nếu app hay và thú vị, bạn có thể ủng hộ mình để tiếp tục phát triển nha ☕💙
-          </p>
 
           <form id="support-form" class="apple-form" novalidate>
-            <p class="section-label">Chọn mức ủng hộ:</p>
-            <!-- Apple Segmented Preset Pills -->
+            <!-- Segmented Preset Pills -->
             <fieldset class="apple-pills-grid" aria-label="Chọn mức tiền ủng hộ">
               <label class="apple-pill" data-mood="cool">
                 <input type="radio" name="preset" value="10000" data-note="Một ly trà đá sẻ chia. Cảm ơn bạn rất nhiều!">
                 <span class="pill-inner">
-                  <span class="p-amount">10,000đ</span>
+                  <span class="p-amount">10.000đ</span>
                   <span class="p-desc">Trà đá 🍵</span>
                 </span>
               </label>
@@ -100,7 +100,7 @@
               <label class="apple-pill is-selected" data-mood="cozy">
                 <input type="radio" name="preset" value="20000" checked data-note="Một ly cà phê sáng tiếp sức coder. Rất biết ơn bạn!">
                 <span class="pill-inner">
-                  <span class="p-amount">20,000đ</span>
+                  <span class="p-amount">20.000đ</span>
                   <span class="p-desc">Ly cà phê ☕</span>
                 </span>
               </label>
@@ -108,7 +108,7 @@
               <label class="apple-pill" data-mood="happy">
                 <input type="radio" name="preset" value="50000" data-note="Bữa sáng nạp năng lượng duy trì dự án. Tuyệt vời!">
                 <span class="pill-inner">
-                  <span class="p-amount">50,000đ</span>
+                  <span class="p-amount">50.000đ</span>
                   <span class="p-desc">Cà phê + Bánh mì 🥐</span>
                 </span>
               </label>
@@ -116,7 +116,7 @@
               <label class="apple-pill" data-mood="overjoyed">
                 <input type="radio" name="preset" value="100000" data-note="Sự đồng hành quý báu giúp Glance phát triển dài lâu. Trân trọng!">
                 <span class="pill-inner">
-                  <span class="p-amount">100,000đ</span>
+                  <span class="p-amount">100.000đ</span>
                   <span class="p-desc">Tiếp sức dài lâu 🚀</span>
                 </span>
               </label>
@@ -131,14 +131,14 @@
             <div class="custom-amount-field">
               <label for="support-amount">Hoặc nhập số tiền tùy tâm:</label>
               <div class="apple-input-wrapper">
-                <input id="support-amount" name="amount" type="text" inputmode="numeric" autocomplete="off" value="20,000" placeholder="20,000" required>
+                <input id="support-amount" name="amount" type="text" inputmode="numeric" autocomplete="off" value="20.000" placeholder="20.000" required>
                 <span class="currency-label">VNĐ</span>
               </div>
             </div>
 
             <!-- Main CTA Button -->
             <button class="button apple-submit-btn" type="submit" id="submit-btn">
-              <span class="btn-text">Ủng hộ 20,000đ qua PayOS ☕</span>
+              <span class="btn-text">Ủng hộ 20.000đ qua PayOS ☕</span>
             </button>
 
             <p class="support-status" id="support-status" role="status" aria-live="polite"></p>
@@ -152,6 +152,6 @@
     </div>
   </main>
 
-  <script src="donation.js?v=11" defer></script>
+  <script src="donation.js?v=12" defer></script>
 </body>
 </html>

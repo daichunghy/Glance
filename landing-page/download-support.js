@@ -9,6 +9,9 @@
     const fileUrl = new URL(link.href, location.href);
     const file = downloads.get(fileUrl.pathname.split('/').pop());
     if (!file) return;
+    if (typeof window.glanceTrack === 'function') {
+      window.glanceTrack(file === 'windows' ? 'click_download_win' : 'click_download_mac');
+    }
     // A cross-origin file cannot be started later without a click. Let this
     // click download it. Same-origin files still pass through the support page.
     if (fileUrl.origin !== location.origin) return;

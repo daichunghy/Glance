@@ -9,6 +9,7 @@ import threading
 import time
 import tkinter as tk
 import traceback
+import webbrowser
 from tkinter import ttk
 
 import cv2
@@ -539,6 +540,15 @@ class App:
         tk.Button(footer, text="Thoát Glance", command=self.exit_app,
                   bg=bg, fg="#adb8c7", activebackground=bg, activeforeground="#ff6b6b",
                   relief="flat", anchor="e", padx=0, font=("Calibri", 10)).pack(side="right")
+        tk.Button(footer, text="Ủng hộ Glance", command=self.open_support_page,
+                  bg=bg, fg="#adb8c7", activebackground=bg, activeforeground="#78b8ff",
+                  relief="flat", padx=8, font=("Calibri", 10)).pack(side="right")
+
+    def open_support_page(self):
+        try:
+            webbrowser.open("https://glance-privacy.vercel.app/ung-ho.html?source=app-win")
+        except Exception:
+            pass
 
     def open_camera_settings(self):
         try:

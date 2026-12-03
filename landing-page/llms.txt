@@ -20,6 +20,7 @@
 ## Tài nguyên
 - Trang chủ và tải về: https://glance-privacy.vercel.app/#download
 - Hướng dẫn bảo vệ màn hình MacBook: https://glance-privacy.vercel.app/bao-ve-man-hinh-macbook.html
+- Hướng dẫn bảo vệ màn hình Windows: https://glance-privacy.vercel.app/bao-ve-man-hinh-windows.html
 - Nhật ký cập nhật: https://glance-privacy.vercel.app/cap-nhat.html
 - Trang ủng hộ: https://glance-privacy.vercel.app/ung-ho.html
 - Mã nguồn: https://github.com/daichunghy/Glance

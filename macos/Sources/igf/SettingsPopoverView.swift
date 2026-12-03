@@ -348,22 +348,43 @@ struct SettingsPopoverView: View {
             .buttonStyle(.bordered)
             .controlSize(.small)
 
-            // Footer: Hotkey hint & Quit button
-            HStack {
-                Text("⌥⇧P toggle · ⌥⇧S share 2 min")
-                    .font(.system(size: 10, design: .monospaced))
-                    .foregroundColor(.secondary.opacity(0.8))
+            // Footer: Hotkey hint, Support link & Quit button
+            VStack(spacing: 5) {
+                HStack {
+                    Text("⌥⇧P toggle · ⌥⇧S share 2 min")
+                        .font(.system(size: 10, design: .monospaced))
+                        .foregroundColor(.secondary.opacity(0.8))
 
-                Spacer()
-                
-                Button(action: {
-                    NSApplication.shared.terminate(nil)
-                }) {
-                    Text("Quit Glance")
-                        .font(.system(size: 11))
-                        .foregroundColor(.secondary)
+                    Spacer()
                 }
-                .buttonStyle(.plain)
+
+                HStack {
+                    Button(action: {
+                        if let url = URL(string: "https://glance-privacy.vercel.app/ung-ho.html?source=app-mac") {
+                            NSWorkspace.shared.open(url)
+                        }
+                    }) {
+                        HStack(spacing: 4) {
+                            Image(systemName: "cup.and.saucer")
+                                .font(.system(size: 10))
+                            Text("Ủng hộ Glance")
+                                .font(.system(size: 11))
+                        }
+                        .foregroundColor(.secondary)
+                    }
+                    .buttonStyle(.plain)
+
+                    Spacer()
+
+                    Button(action: {
+                        NSApplication.shared.terminate(nil)
+                    }) {
+                        Text("Quit Glance")
+                            .font(.system(size: 11))
+                            .foregroundColor(.secondary)
+                    }
+                    .buttonStyle(.plain)
+                }
             }
             .padding(.top, 1)
             .padding(.horizontal, 2)

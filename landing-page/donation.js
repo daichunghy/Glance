@@ -479,18 +479,31 @@
   }
 
   /* ==========================================================================
-     2. DOWNLOADS & PAYOS DONATION LOGIC (WITH COMMA FORMATTING)
+     2. DOWNLOADS & PAYOS DONATION LOGIC (WITH DOT FORMATTING & FUNNEL EVENTS)
      ========================================================================== */
+  function track(name, data) {
+    if (typeof window.glanceTrack === 'function') {
+      window.glanceTrack(name, data);
+    }
+  }
+
   const files = {
-    mac: 'assets/product/Glance-macOS-1.0.2.zip',
-    windows: 'https://github.com/daichunghy/Glance/releases/download/v1.0.2/Glance-Windows.zip'
+    mac: '/assets/product/Glance-macOS-1.0.2.zip',
+    windows: '/assets/product/Glance-Windows.zip'
   };
   const params = new URLSearchParams(location.search);
   const file = Object.hasOwn(files, params.get('file')) ? params.get('file') : null;
   const manual = document.getElementById('manual-download');
 
+  track('view_ung_ho', { source: file || 'direct' });
+
   if (file && manual) {
     manual.href = files[file];
+    manual.addEventListener('click', event => {
+      if (event.isTrusted) {
+        track(file === 'windows' ? 'click_download_win' : 'click_download_mac', { source: 'ung_ho' });
+      }
+    });
     const notice = document.getElementById('download-notice');
     if (notice) notice.hidden = false;
     const target = new URL(manual.href, location.href);
@@ -520,7 +533,7 @@
 
   function formatVnd(num) {
     if (!Number.isFinite(num) || num <= 0) return '';
-    return Math.trunc(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return Math.trunc(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   }
 
   function parseVnd(raw) {
@@ -552,11 +565,11 @@
       return false;
     }
     if (val < 1000) {
-      amount.setCustomValidity('Số tiền ủng hộ tối thiểu là 1,000đ.');
+      amount.setCustomValidity('Số tiền ủng hộ tối thiểu là 1.000đ.');
       return false;
     }
     if (val > 100000000) {
-      amount.setCustomValidity('Số tiền ủng hộ tối đa là 100,000,000đ.');
+      amount.setCustomValidity('Số tiền ủng hộ tối đa là 100.000.000đ.');
       return false;
     }
     amount.setCustomValidity('');
@@ -587,6 +600,7 @@
         pill?.classList.add('is-selected');
         selectedMoodKey = pillMood;
         applyMood(pillMood, { bounce: -2.4, burst: 6 });
+        track('select_amount', { amount: val, method: 'preset' });
 
         const note = preset.dataset.note;
         if (note && noteBox) noteBox.textContent = note;
@@ -667,7 +681,7 @@
     if (Number.isFinite(numeric)) {
       selectedMoodKey = moodForAmount(numeric);
       if (numeric < 1000) {
-        applyMood('curious', { customEmoji: '😅', customText: 'Tối thiểu 1,000đ nha bạn!' });
+        applyMood('curious', { customEmoji: '😅', customText: 'Tối thiểu 1.000đ nha bạn!' });
       } else {
         applyMood(selectedMoodKey, {
           customText: numeric >= 100000
@@ -677,6 +691,13 @@
       }
     } else {
       applyMood('curious');
+    }
+  });
+
+  amount.addEventListener('change', () => {
+    const val = parseVnd(amount.value);
+    if (Number.isFinite(val) && val >= 1000) {
+      track('select_amount', { amount: val, method: 'custom' });
     }
   });
 
@@ -733,12 +754,12 @@
 
   // Status message from PayOS return
   if (params.get('support') === 'return') {
-    status.style.color = '#2ed573';
+    status.style.color = '#067647';
     status.textContent = 'Cảm ơn tấm lòng của bạn! Món quà tiếp sức đã được ghi nhận. 💙';
     selectedMoodKey = 'love';
     applyMood('love', { bounce: -3.5, burst: 18, customEmoji: '🥳', customText: 'Cảm ơn bạn rất nhiều luôn!!' });
   } else if (params.get('support') === 'cancel') {
-    status.style.color = '#b5b6bc';
+    status.style.color = '#667085';
     status.textContent = 'Bạn đã hủy lượt tiếp sức. Chúc bạn có trải nghiệm tuyệt vời với Glance!';
     selectedMoodKey = 'sweet';
     applyMood('sweet');
@@ -757,6 +778,7 @@
     const numericAmount = parseVnd(amount.value);
     if (!validateAmountInput(numericAmount) || !form.reportValidity()) return;
 
+    track('click_payos', { amount: numericAmount });
     button.disabled = true;
     if (btnText) btnText.textContent = 'Đang mở cổng PayOS…';
     status.textContent = '';
@@ -784,10 +806,10 @@
       location.assign(checkout.href);
     } catch (err) {
       if (err.message === 'CONFIG_DISABLED') {
-        status.style.color = '#ff9f43';
+        status.style.color = '#B54708';
         status.textContent = 'Cổng tiếp sức đang được cập nhật. Bạn vẫn có thể trải nghiệm Glance hoàn toàn miễn phí!';
       } else {
-        status.style.color = '#ff6b6b';
+        status.style.color = '#B42318';
         status.textContent = 'Chưa thể kết nối PayOS lúc này. Bạn vui lòng thử lại sau giây lát nhé!';
       }
       button.disabled = false;
