@@ -15,10 +15,12 @@
   <meta property="og:url" content="https://glance-privacy.vercel.app/cap-nhat.html">
   <meta property="og:title" content="Nhật ký cập nhật — Glance Screen Privacy">
   <meta property="og:description" content="Các bản cập nhật mới nhất của Glance cho Mac, Windows và Linux.">
-  <meta property="og:image" content="https://glance-privacy.vercel.app/assets/product/macbook-front.webp">
+  <meta property="og:image" content="https://glance-privacy.vercel.app/assets/product/og-glance.jpg">
 
-  <link rel="stylesheet" href="styles.css?v=1.19.0">
+  <link rel="stylesheet" href="styles.css?v=1.20.3">
   <link rel="stylesheet" href="cap-nhat.css?v=1">
+  <script src="analytics.js?v=1" defer></script>
+  <script src="download-support.js?v=5" defer></script>
   <script src="cap-nhat.js?v=1" defer></script>
 </head>
 <body class="dark changelog-page">
@@ -35,7 +37,7 @@
         <a href="./#faq">Hỏi đáp</a>
         <a href="ung-ho.html">Ủng hộ</a>
       </nav>
-      <a class="button small" href="./#download">Tải về</a>
+      <a class="button small" href="./#download" data-smart-download>Tải về</a>
     </div>
   </header>
 
@@ -56,6 +58,7 @@
           </div>
 
           <nav class="version-jump" aria-label="Chuyển nhanh đến phiên bản">
+            <a href="#v1-0-3">1.0.3</a>
             <a href="#v1-0-2">1.0.2</a>
             <a href="#v1-0-0">1.0.0</a>
             <a href="#update-2026-11-08">08/11</a>
@@ -63,12 +66,57 @@
           </nav>
         </div>
 
-        <p class="filter-status" id="filter-status" aria-live="polite">Đang hiển thị toàn bộ 4 mốc cập nhật</p>
+        <p class="filter-status" id="filter-status" aria-live="polite">Đang hiển thị toàn bộ 5 mốc cập nhật</p>
       </div>
     </section>
 
     <section class="changelog-feed" aria-label="Danh sách các phiên bản">
       <div class="wrap">
+
+        <!-- Release 1.0.3 -->
+        <article class="release-row" id="v1-0-3">
+          <aside class="release-meta">
+            <div class="release-sticky">
+              <time class="release-date" datetime="2026-12-04">4 tháng 12, 2026</time>
+              <h2 class="release-version">Phiên bản 1.0.3</h2>
+              <span class="release-badge is-latest">Mới nhất</span>
+            </div>
+          </aside>
+          <div class="release-body">
+            <h3 class="release-headline">Tự nhận diện hệ điều hành khi tải &amp; sửa lỗi ổn định Mac, Windows, Linux</h3>
+            <p class="release-summary">Khắc phục các lỗi thực tế trong chế độ chia sẻ 2 phút, phím tắt toàn cục, chuyển đổi cửa sổ khi gọi video, và tự động chọn đúng bộ cài theo thiết bị của người dùng.</p>
+            <ul class="release-items">
+              <li data-platforms="web">
+                <span class="release-tag">Trang web</span>
+                <div>
+                  <strong>Tự động nhận diện máy Mac, Windows, Linux &amp; điện thoại trên mọi trang</strong>
+                  <p>Nút tải về tự chọn đúng gói Glance-macOS-1.0.3.zip (Apple Silicon/Intel), Glance-Windows.zip (Glance.exe) hoặc hướng dẫn Linux, đồng thời tự mở đúng hướng dẫn cài đặt theo máy đang dùng.</p>
+                </div>
+              </li>
+              <li data-platforms="mac">
+                <span class="release-tag">Mac</span>
+                <div>
+                  <strong>Sửa lỗi làm mờ khi rời bàn sau chế độ chia sẻ &amp; chống trùng phím tắt</strong>
+                  <p>Chế độ rời bàn tự kích hoạt lại đúng sau khi hết 2 phút chia sẻ hoặc đóng bảng cài đặt; cho phép bấm lại nút hoặc <strong>Option + Shift + S</strong> để bật bảo vệ sớm; phím tắt không còn bắt nhầm tổ hợp có Cmd hoặc Ctrl; tách riêng trạng thái cuộc gọi video và gián đoạn camera; tự xóa lớp mờ khi tháo AirPods.</p>
+                </div>
+              </li>
+              <li data-platforms="windows">
+                <span class="release-tag">Windows</span>
+                <div>
+                  <strong>Ổn định chế độ chia sẻ 2 phút, đồng bộ thời gian chờ &amp; chống xung đột luồng</strong>
+                  <p>Không còn ghi đè thông báo khi đang chia sẻ màn hình 2 phút và cho phép bấm lại để bảo vệ ngay; thay đổi thời gian chờ áp dụng ngay không cần tắt mở lại camera; bảo vệ đồng bộ luồng cho Cảnh báo tư thế.</p>
+                </div>
+              </li>
+              <li data-platforms="mac windows linux">
+                <span class="release-tag">Cài đặt</span>
+                <div>
+                  <strong>Lưu trạng thái Cảnh báo tư thế &amp; nút ủng hộ gọn nhẹ trong ứng dụng</strong>
+                  <p>Ghi nhớ tùy chọn bật/tắt Cảnh báo tư thế sau khi khởi động lại máy và bổ sung liên kết <strong>Ủng hộ Glance</strong> ngay trong bảng điều khiển.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </article>
 
         <!-- Release 1.0.2 -->
         <article class="release-row" id="v1-0-2">
@@ -76,7 +124,7 @@
             <div class="release-sticky">
               <time class="release-date" datetime="2026-11-12">12 tháng 11, 2026</time>
               <h2 class="release-version">Phiên bản 1.0.2</h2>
-              <span class="release-badge is-latest">Mới nhất</span>
+              <span class="release-badge">Phát hành</span>
             </div>
           </aside>
           <div class="release-body">
@@ -238,7 +286,7 @@
           <h2>Sẵn sàng trải nghiệm Glance?</h2>
           <p>Miễn phí hoàn toàn, không quảng cáo và cài đặt chỉ trong một phút.</p>
           <div class="actions">
-            <a class="button" href="./#download">Tải Glance miễn phí</a>
+            <a class="button" href="./#download" data-smart-download>Tải Glance miễn phí</a>
             <a class="text-link" href="ung-ho.html">Ủng hộ ly cà phê <span>›</span></a>
           </div>
         </div>

@@ -9,6 +9,7 @@ import os
 import sys
 import time
 import threading
+import webbrowser
 import cv2
 from PyQt6.QtWidgets import (
     QApplication, QLabel, QMenu, QMessageBox, QStyle,
@@ -189,6 +190,7 @@ class GlanceLinuxController(QObject):
 
         # Posture guard (gù lưng / cổ rùa): opt-in, off by default, shares
         # the same camera frames. It never touches the overlay.
+        self._posture_lock = threading.Lock()
         self.posture_guard = PostureGuard()
         self.posture_enabled = False
         self._last_posture_text = None
@@ -198,6 +200,13 @@ class GlanceLinuxController(QObject):
         self._load_posture_profile()
 
         self.signals.update_protection.connect(self.apply_protection)
+
+    def _with_posture_lock(self, fn):
+        lock = getattr(self, "_posture_lock", None)
+        if lock is None:
+            return fn()
+        with lock:
+            return fn()
 
     def stop(self):
         self.running = False
@@ -211,6 +220,8 @@ class GlanceLinuxController(QObject):
     def set_enabled(self, enabled):
         self.is_enabled = enabled
         if not enabled:
+            self.is_looking_away = False
+            self.share_until = None
             self.overlay.set_protection("none", 0.0)
 
     def set_blur_mode(self, mode):
@@ -230,7 +241,7 @@ class GlanceLinuxController(QObject):
     def set_posture_enabled(self, enabled):
         self.posture_enabled = enabled
         if not enabled:
-            self.posture_guard.reset_timers()
+            self._with_posture_lock(self.posture_guard.reset_timers)
             self._emit_posture_text("Tư thế: đang tắt")
 
     # -- posture profile persistence (~/.glance/posture.json) --------------
@@ -243,12 +254,13 @@ class GlanceLinuxController(QObject):
     def _load_posture_profile(self):
         try:
             with open(self._profile_path(), encoding="utf-8") as fh:
-                self.posture_guard.import_profile(json.load(fh))
+                data = json.load(fh)
+            self._with_posture_lock(lambda: self.posture_guard.import_profile(data))
         except (OSError, ValueError):
             pass
 
     def _save_posture_profile(self):
-        profile = self.posture_guard.export_profile()
+        profile = self._with_posture_lock(self.posture_guard.export_profile)
         if profile is None:
             return
         try:
@@ -261,19 +273,19 @@ class GlanceLinuxController(QObject):
         if not self.posture_enabled:
             self._emit_posture_text("Tư thế: bật Cảnh báo tư thế trước khi căn chỉnh")
             return
-        if self.posture_guard.calibrate():
+        if self._with_posture_lock(self.posture_guard.calibrate):
             self._save_posture_profile()
             self._emit_posture_text("Tư thế: đã ghi tư thế chuẩn (đã lưu, mở lại không cần căn chỉnh)")
         else:
             self._emit_posture_text("Tư thế: chưa thấy khuôn mặt, hãy nhìn vào camera rồi thử lại")
 
     def dismiss_posture(self):
-        self.posture_guard.dismiss_as_not_bad(time.monotonic())
+        self._with_posture_lock(lambda: self.posture_guard.dismiss_as_not_bad(time.monotonic()))
         self._save_posture_profile()
         self._emit_posture_text("Tư thế: đã ghi nhận — Glance bớt nhạy hơn một chút")
 
     def snooze_posture(self):
-        self.posture_guard.snooze(time.monotonic())
+        self._with_posture_lock(lambda: self.posture_guard.snooze(time.monotonic()))
         self._emit_posture_text("Tư thế: tạm tắt nhắc 30 phút")
 
     def start_share(self):
@@ -281,6 +293,12 @@ class GlanceLinuxController(QObject):
         self.share_until = time.monotonic() + 120
         self.is_looking_away = False
         self.signals.update_protection.emit("none", 0.0)
+
+    def toggle_share(self):
+        if self.share_until is not None and time.monotonic() < self.share_until:
+            self.share_until = None
+        else:
+            self.start_share()
 
     def _emit_posture_text(self, text):
         if text != self._last_posture_text:
@@ -319,9 +337,11 @@ class GlanceLinuxController(QObject):
         if not self.is_enabled:
             self.signals.update_protection.emit("none", 0.0)
             return
-        if self.share_until is not None and time.monotonic() < self.share_until:
-            self.signals.update_protection.emit("none", 0.0)
-            return
+        if self.share_until is not None:
+            if time.monotonic() < self.share_until:
+                self.signals.update_protection.emit("none", 0.0)
+                return
+            self.share_until = None
 
         release_threshold = max(5.0, self.sensitivity_threshold - 6.0)
 
@@ -429,12 +449,14 @@ class GlanceLinuxController(QObject):
                     estimated_yaw = relative * 35.0 - self.baseline_yaw
                     self.smoothed_yaw = (self.smoothed_yaw * 0.7) + (estimated_yaw * 0.3)
                     self.process_face(self.smoothed_yaw, is_present=True)
-                    self.process_posture(self.posture_guard.update(
+                    posture_res = self._with_posture_lock(lambda: self.posture_guard.update(
                         now, True,
                         face_size=w / frame.shape[1],
                         center_y=(y + h / 2) / frame.shape[0]))
+                    self.process_posture(posture_res)
                 else:
-                    self.process_posture(self.posture_guard.update(now, False))
+                    posture_res = self._with_posture_lock(lambda: self.posture_guard.update(now, False))
+                    self.process_posture(posture_res)
                     if no_face_since is None:
                         no_face_since = now
                     if now - no_face_since >= self.away_delay_seconds:
@@ -560,8 +582,14 @@ def main():
     posture_snooze_act = QAction("Tạm tắt nhắc tư thế 30 phút", triggered=controller.snooze_posture)
     menu.addAction(posture_snooze_act)
 
-    share_act = QAction("Hiện màn hình 2 phút (cho người bên cạnh xem)", triggered=controller.start_share)
+    share_act = QAction("Hiện màn hình 2 phút (bấm lại để tắt)", triggered=controller.toggle_share)
     menu.addAction(share_act)
+
+    support_act = QAction(
+        "Ủng hộ Glance",
+        triggered=lambda: webbrowser.open("https://glance-privacy.vercel.app/ung-ho.html?source=app-linux"),
+    )
+    menu.addAction(support_act)
 
     menu.addSeparator()
     quit_act = QAction("Thoát Glance", triggered=app.quit)

@@ -8,6 +8,14 @@
 		<data>
 		wPt6TNWXZfjZuGeUckRGv9WOYzU=
 		</data>
+		<key>Resources/MenuBarIcon.png</key>
+		<data>
+		fU6YTveDRsjp4wKxJMeoMAZy7mU=
+		</data>
+		<key>Resources/MenuBarIcon@2x.png</key>
+		<data>
+		dVjupRvr/cSyqs1J8jELFJKW8c8=
+		</data>
 	</dict>
 	<key>files2</key>
 	<dict>
@@ -16,6 +24,20 @@
 			<key>hash2</key>
 			<data>
 			L7Qh5umcMgO/DTip3BgzuXhphGEJ0qoTHRNQUQEYygE=
+			</data>
+		</dict>
+		<key>Resources/MenuBarIcon.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			xu8jFa9BDaK2htmW/DpRB3EJ+LuVy55vfTygENTCmEw=
+			</data>
+		</dict>
+		<key>Resources/MenuBarIcon@2x.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			CvUIpnxgqaBXZh/FQ62/Y6GB0e/9Xy2/sGwu1gHp5Z8=
 			</data>
 		</dict>
 	</dict>

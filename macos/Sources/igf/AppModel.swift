@@ -50,6 +50,7 @@ final class AppModel: ObservableObject {
         didSet {
             UserDefaults.standard.set(isEnabled, forKey: "glance_isEnabled")
             if !isEnabled {
+                cancelShareMode()
                 clearProtection()
                 // Off means the camera really stops (LED off) — the toggle
                 // is also the kill switch (Option+Shift+P).
@@ -81,6 +82,22 @@ final class AppModel: ObservableObject {
             try? await Task.sleep(nanoseconds: 120_000_000_000)
             guard !Task.isCancelled else { return }
             self?.shareUntil = nil
+        }
+    }
+
+    func cancelShareMode() {
+        shareExpiryTask?.cancel()
+        shareExpiryTask = nil
+        if shareUntil != nil {
+            shareUntil = nil
+        }
+    }
+
+    func toggleShareMode() {
+        if isSharing {
+            cancelShareMode()
+        } else {
+            startShareMode()
         }
     }
     @Published var trackingSource: TrackingSource = .camera {
@@ -124,10 +141,12 @@ final class AppModel: ObservableObject {
     // screen and never affects protection when off. See POSTURE_SPEC.md.
     @Published var postureEnabled: Bool = false {
         didSet {
+            UserDefaults.standard.set(postureEnabled, forKey: "glance_postureEnabled")
             if !postureEnabled {
                 postureGuard.resetTimers()
                 postureStatus = .good
                 postureWarningKinds = []
+                postureSuggestBreak = false
             }
         }
     }
@@ -225,11 +244,38 @@ final class AppModel: ObservableObject {
         }
     }
     // Smart Context Detection (Video calls, Meetings, Fullscreen Presentation)
+    private var isVideoAppFrontmost: Bool = false
+    private var isCameraInterrupted: Bool = false
+    private var isSyncingVideoCallState: Bool = false
+
     @Published var isVideoCallActive: Bool = false {
         didSet {
+            if !isSyncingVideoCallState && !isVideoCallActive {
+                isVideoAppFrontmost = false
+                isCameraInterrupted = false
+            }
             if isVideoCallActive {
                 clearProtection()
             }
+        }
+    }
+
+    func setVideoAppFrontmost(_ active: Bool) {
+        isVideoAppFrontmost = active
+        syncVideoCallState()
+    }
+
+    func setCameraInterrupted(_ interrupted: Bool) {
+        isCameraInterrupted = interrupted
+        syncVideoCallState()
+    }
+
+    private func syncVideoCallState() {
+        let combined = isVideoAppFrontmost || isCameraInterrupted
+        if isVideoCallActive != combined {
+            isSyncingVideoCallState = true
+            isVideoCallActive = combined
+            isSyncingVideoCallState = false
         }
     }
     @Published var isPopoverOpen: Bool = false {
@@ -276,6 +322,9 @@ final class AppModel: ObservableObject {
         }
         if defaults.object(forKey: "glance_blurIntensity") != nil {
             self.blurIntensity = defaults.double(forKey: "glance_blurIntensity")
+        }
+        if defaults.object(forKey: "glance_postureEnabled") != nil {
+            self.postureEnabled = defaults.bool(forKey: "glance_postureEnabled")
         }
         isSyncingLaunchAtLogin = true
         if #available(macOS 13.0, *) {

@@ -487,21 +487,33 @@
     }
   }
 
-  const files = {
-    mac: '/assets/product/Glance-macOS-1.0.2.zip',
+  const files = window.glanceFiles || {
+    mac: '/assets/product/Glance-macOS-1.0.3.zip',
     windows: '/assets/product/Glance-Windows.zip'
   };
+  const version = window.glanceVersion || '1.0.3';
   const params = new URLSearchParams(location.search);
-  const file = Object.hasOwn(files, params.get('file')) ? params.get('file') : null;
+  let requestedFile = params.get('file');
+  if (requestedFile === 'auto' && typeof window.glanceDetectDevice === 'function') {
+    const detected = window.glanceDetectDevice();
+    if (detected.os === 'mac' || detected.os === 'windows') {
+      requestedFile = detected.os;
+    }
+  }
+  const file = Object.hasOwn(files, requestedFile) ? requestedFile : null;
   const manual = document.getElementById('manual-download');
+  const sourceParam = params.get('source');
 
-  track('view_ung_ho', { source: file || 'direct' });
+  track('view_ung_ho', { source: sourceParam || file || 'direct' });
 
   if (file && manual) {
+    const fileLabel = file === 'windows'
+      ? `Glance-Windows.zip (bản v${version} cho Windows)`
+      : `Glance-macOS-${version}.zip (bản v${version} cho Mac)`;
     manual.href = files[file];
     manual.addEventListener('click', event => {
       if (event.isTrusted) {
-        track(file === 'windows' ? 'click_download_win' : 'click_download_mac', { source: 'ung_ho' });
+        track(file === 'windows' ? 'click_download_win' : 'click_download_mac', { source: 'ung_ho', version });
       }
     });
     const notice = document.getElementById('download-notice');
@@ -509,13 +521,14 @@
     const target = new URL(manual.href, location.href);
     const msg = document.getElementById('download-message');
     if (target.origin !== location.origin) {
-      if (msg) msg.textContent = 'Bấm Tải lại nếu file Glance chưa xuất hiện trong thư mục Tải về.';
+      if (msg) msg.textContent = `Bấm Tải lại nếu ${fileLabel} chưa xuất hiện trong thư mục Tải về.`;
       return;
     }
     if (!params.has('support')) {
+      if (msg) msg.textContent = `Đang tự động tải ${fileLabel}...`;
       manual.click();
     } else if (msg) {
-      msg.textContent = 'Bạn đã chọn bản cài đặt Glance.';
+      msg.textContent = `Bạn đã chọn ${fileLabel}.`;
     }
   }
 

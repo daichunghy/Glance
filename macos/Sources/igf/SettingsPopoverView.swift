@@ -335,11 +335,11 @@ struct SettingsPopoverView: View {
                     )
             )
 
-            Button(action: { model.startShareMode() }) {
+            Button(action: { model.toggleShareMode() }) {
                 HStack(spacing: 5) {
-                    Image(systemName: "person.2.wave.2")
+                    Image(systemName: model.isSharing ? "shield.lefthalf.filled" : "person.2.wave.2")
                         .font(.system(size: 10, weight: .semibold))
-                    Text(model.isSharing ? "Sharing screen (2 min)…" : "Show Screen for 2 Minutes")
+                    Text(model.isSharing ? "Stop Sharing & Resume" : "Show Screen for 2 Minutes")
                         .font(.system(size: 11, weight: .medium))
                 }
                 .frame(maxWidth: .infinity)
@@ -397,7 +397,9 @@ struct SettingsPopoverView: View {
     
     private var headerSubtitle: String {
         if !model.isEnabled { return "Protection Paused" }
+        if model.isSharing { return "Sharing Screen (2 min)" }
         if model.isVideoCallActive { return "Paused for Video Call" }
+        if model.isCameraCoveredOrDark { return "Camera Covered" }
         if model.isAwayFromDesk { return "Screen Protected (Away)" }
         if model.isLookingAway { return "Screen Protected" }
         return "Glance Protection Active"
@@ -405,6 +407,7 @@ struct SettingsPopoverView: View {
     
     private var statusIndicatorColor: Color {
         if !model.isEnabled { return .secondary }
+        if model.isSharing { return .teal }
         if model.trackingSource == .camera {
             if model.cameraPermissionDenied || model.cameraUnavailableMessage != nil { return .red }
             if model.isCameraCoveredOrDark { return .yellow }
@@ -420,6 +423,7 @@ struct SettingsPopoverView: View {
     
     private var statusTitle: String {
         if !model.isEnabled { return "Disabled" }
+        if model.isSharing { return "Sharing Screen" }
         if model.trackingSource == .camera {
             if model.cameraPermissionDenied { return "Camera Denied" }
             if model.cameraUnavailableMessage != nil { return "No Camera" }
@@ -433,11 +437,12 @@ struct SettingsPopoverView: View {
         if model.trackingSource == .camera {
             return model.isFaceDetected ? "Face Tracked" : "Searching..."
         } else {
-            return model.isAirPodsConnected ? "AirPods Active" : "No AirPods"
+            return model.isAirPodsConnected ? "AirPods Active" : "Waiting for AirPods"
         }
     }
     
     private var postureIndicatorColor: Color {
+        if model.trackingSource != .camera { return .secondary }
         if !model.postureWarningKinds.isEmpty { return .orange }
         switch model.postureStatus {
         case .good: return .green
@@ -448,6 +453,7 @@ struct SettingsPopoverView: View {
     }
 
     private var postureStatusText: String {
+        if model.trackingSource != .camera { return "Switch Source to Camera for Posture Guard" }
         if model.postureNeedsCalibration { return "Sit up straight, then calibrate" }
         if !model.postureWarningKinds.isEmpty {
             var names: [String] = []
@@ -468,7 +474,8 @@ struct SettingsPopoverView: View {
 
     private var statusDetailText: String {
         if !model.isEnabled { return "--" }
-        if model.isVideoCallActive { return "Paused" }
+        if model.isSharing { return "Sharing" }
+        if model.isVideoCallActive || model.isCameraCoveredOrDark { return "Paused" }
         if model.isAwayFromDesk { return "Away" }
         let deg = model.currentYawDegrees
         if abs(deg) < 4 {

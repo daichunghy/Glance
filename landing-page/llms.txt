@@ -8,7 +8,7 @@
 - macOS: phiên bản 13 trở lên, máy Mac Intel và Apple Silicon
 - Windows: Windows 10/11 64-bit
 - AirPods: theo dõi chuyển động cần AirPods tương thích và macOS 14 trở lên
-- Phiên bản hiện tại trên trang tải: v1.0.2; miễn phí, không quảng cáo
+- Phiên bản hiện tại trên trang tải: v1.0.3; miễn phí, không quảng cáo (tự động nhận diện macOS, Windows và Linux)
 
 ## Tính năng cốt lõi
 1. Tự động làm mờ một bên hoặc toàn màn hình khi người dùng quay đầu.

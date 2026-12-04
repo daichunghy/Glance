@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag (e.g. v1.0.2)"
+        description: "Release tag (e.g. v1.0.3)"
         required: true
-        default: "v1.0.2"
+        default: "v1.0.3"
 
 permissions:
   contents: write
@@ -40,9 +40,10 @@ jobs:
             MAC_ZIP=$(ls landing-page/assets/product/Glance-macOS-*.zip | sort -V | tail -n 1)
           fi
           NOTES="Phiên bản ${TAG#v}:
-          - Mac: Hỗ trợ Universal (Apple Silicon & Intel) và macOS 13 trở lên; sửa kích thước khung cài đặt và chế độ tạm hiện màn hình 2 phút (Option + Shift + S).
-          - Windows: Cải thiện mở camera trên nhiều loại webcam, tránh mở trùng cửa sổ và tối ưu hiển thị trên màn hình nhỏ/DPI cao.
-          - Camera: Tự nhận camera cắm rời và không làm mờ nhầm khi camera bận hoặc bị che tối."
+          - Tải xuống thông minh: Tự động nhận diện máy Mac (Apple Silicon/Intel), Windows, Linux hoặc điện thoại để chọn sẵn đúng bản cài đặt và hướng dẫn tương ứng.
+          - Mac: Sửa lỗi không tự làm mờ lại khi rời bàn sau chế độ chia sẻ 2 phút; tách riêng trạng thái cuộc gọi video và gián đoạn camera; phím tắt Option + Shift + P / S không còn trùng tổ hợp Cmd/Ctrl; tự xóa lớp mờ khi tháo AirPods; lưu trạng thái Cảnh báo tư thế và thêm liên kết Ủng hộ Glance.
+          - Windows: Giữ nguyên thông báo khi bật chế độ hiện màn hình 2 phút và cho phép bấm lại để bật bảo vệ sớm; lưu trạng thái Cảnh báo tư thế; đồng bộ luồng an toàn; áp dụng ngay thời gian chờ mới không cần khởi động lại camera và thêm liên kết Ủng hộ Glance.
+          - Linux: Sửa đồng bộ luồng cho Cảnh báo tư thế, đặt lại trạng thái khi tắt bảo vệ và cho phép tắt sớm chế độ hiện màn hình 2 phút."
 
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$MAC_ZIP" /tmp/release-assets/Glance-Windows.zip --clobber

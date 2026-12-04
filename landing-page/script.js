@@ -9,33 +9,7 @@
     device.querySelectorAll('.privacy-layer').forEach(layer => layer.append(desktop.cloneNode(true)));
   });
 
-  const macDownloads = [...document.querySelectorAll('.download-mac')];
-  const windowsDownload = $('.download-windows');
-  const requirements = $('#download-requirements');
-  const platform = navigator.userAgentData?.platform || navigator.platform || '';
-  const agent = navigator.userAgent || '';
-  const isWindows = /win/i.test(platform) || /Windows/i.test(agent);
-  const isIPad = platform === 'MacIntel' && navigator.maxTouchPoints > 1;
-  const isMac = !isIPad && !/iPhone|iPad|iPod/i.test(agent) && (/Mac/i.test(platform) || /Macintosh/i.test(agent));
-
-  if (isWindows) {
-    windowsDownload.classList.add('preferred-download');
-    requirements.textContent = 'Windows 10 hoặc 11 · Kèm Glance.exe, không cần Python';
-    document.querySelectorAll('[data-smart-download]').forEach(link => {
-      link.href = windowsDownload.href;
-      link.setAttribute('download', '');
-      link.textContent = 'Tải cho Windows';
-    });
-  } else if (isMac) {
-    macDownloads.forEach(link => link.classList.add('preferred-download'));
-    document.querySelectorAll('[data-smart-download]').forEach(link => {
-      link.href = macDownloads[0].href;
-      link.setAttribute('download', '');
-      link.textContent = link.classList.contains('small') ? 'Tải cho Mac' : 'Tải cho Mac (Apple Silicon & Intel)';
-    });
-  } else {
-    requirements.textContent = 'Chọn phiên bản phù hợp với máy của bạn.';
-  }
+  // Smart OS detection and download buttons are handled globally by download-support.js.
 
   const hero = $('#hero');
   const sequence = $('#sequence');

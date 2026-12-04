@@ -30,14 +30,7 @@ final class CameraTracker: NSObject, AVCaptureVideoDataOutputSampleBufferDelegat
     
     override init() {
         super.init()
-        setupSession()
         setupInterruptionAndSleepObservers()
-    }
-    
-    private func setupSession() {
-        sessionQueue.async { [weak self] in
-            _ = self?.configureSessionLocked()
-        }
     }
 
     private func configureSessionLocked() -> Bool {
@@ -113,14 +106,15 @@ final class CameraTracker: NSObject, AVCaptureVideoDataOutputSampleBufferDelegat
             forName: .AVCaptureSessionWasInterrupted,
             object: captureSession,
             queue: .main
-        ) { [weak self] notif in
+        ) { [weak self] _ in
             print("[Glance] Camera interrupted by another app (e.g. Video Call). Pausing privacy blur.")
-            self?.sessionQueue.async {
-                self?.noFaceFramesCount = 0
+            if let tracker = self {
+                tracker.sessionQueue.async {
+                    tracker.noFaceFramesCount = 0
+                }
             }
             Task { @MainActor in
-                AppModel.shared.isVideoCallActive = true
-                AppModel.shared.clearProtection()
+                AppModel.shared.setCameraInterrupted(true)
             }
         }
         
@@ -128,10 +122,10 @@ final class CameraTracker: NSObject, AVCaptureVideoDataOutputSampleBufferDelegat
             forName: .AVCaptureSessionInterruptionEnded,
             object: captureSession,
             queue: .main
-        ) { notif in
+        ) { _ in
             print("[Glance] Camera interruption ended (Video Call closed). Resuming protection.")
             Task { @MainActor in
-                AppModel.shared.isVideoCallActive = false
+                AppModel.shared.setCameraInterrupted(false)
             }
         }
 
@@ -192,11 +186,18 @@ final class CameraTracker: NSObject, AVCaptureVideoDataOutputSampleBufferDelegat
             object: nil,
             queue: .main
         ) { [weak self] _ in
-            self?.sessionQueue.async { [weak self] in
-                guard let self = self, self.isRunning else { return }
-                if !self.captureSession.isRunning {
-                    self.captureSession.startRunning()
-                    print("[Glance] Camera resumed after system wake.")
+            guard let tracker = self else { return }
+            Task { @MainActor in
+                let shouldRun = AppModel.shared.isEnabled && AppModel.shared.trackingSource == .camera
+                tracker.sessionQueue.async {
+                    tracker.noFaceFramesCount = 0
+                    guard shouldRun, tracker.isRunning else { return }
+                    if !tracker.captureSession.isRunning {
+                        if tracker.configureSessionLocked() {
+                            tracker.captureSession.startRunning()
+                            print("[Glance] Camera resumed after system wake.")
+                        }
+                    }
                 }
             }
         }
@@ -403,10 +404,10 @@ final class CameraTracker: NSObject, AVCaptureVideoDataOutputSampleBufferDelegat
                         return
                     }
                     
-                    self.noFaceFramesCount += 1
+                    self.noFaceFramesCount = min(self.noFaceFramesCount + 1, 7)
                     
-                    // Only trigger away protection after ~0.9s (7 frames) of NO face AND NO typing/mouse input
-                    if self.noFaceFramesCount == 7 {
+                    // Trigger (and keep asserting) away protection after ~0.9s (7 frames) of NO face AND NO typing/mouse input
+                    if self.noFaceFramesCount >= 7 {
                         Task { @MainActor in
                             AppModel.shared.processFaceState(angleDegrees: nil, isPresent: false)
                         }

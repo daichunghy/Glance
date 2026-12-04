@@ -213,6 +213,53 @@ class CameraCompatibilityTests(unittest.TestCase):
         app._apply_profile_for_camera(1)
         app.posture_guard.reset.assert_called_once()
 
+    def test_share_mode_preserves_status_in_poll_and_restores_on_expiry(self):
+        import queue
+
+        now_holder = [100.0]
+        ns = {
+            "queue": queue,
+            "time": SimpleNamespace(monotonic=lambda: now_holder[0]),
+            "camera_is_stale": lambda now, last, timeout: (now - last) >= timeout,
+            "idle_seconds": lambda: 0,
+        }
+        app_class = load_nodes({"App"}, ns)["App"]
+        app = app_class.__new__(app_class)
+        app.events = queue.Queue()
+        app.generation = 1
+        app.camera_started_at = 95.0
+        app.last_frame_at = 99.0
+        app.camera_busy = False
+        app.automatic_cover = False
+        app.share_until = None
+        app.status = Mock()
+        app.share_button = Mock()
+        app.activity = Mock()
+        app.activity.get.return_value = True
+        app.delay = Mock()
+        app.delay.get.return_value = 10
+        app.apply_posture_result = Mock()
+        app.refresh_cover = Mock()
+        app.root = Mock()
+
+        app.toggle_share()
+        self.assertEqual(app.share_until, 220.0)
+        app.share_button.configure.assert_called_with(text="Tắt chia sẻ (bảo vệ lại ngay)")
+        app.status.set.reset_mock()
+
+        guard = SimpleNamespace(activity_guard=True, delay=5, update=Mock(return_value=False))
+        app.events.put((1, "face", (True, 100.0, guard, SimpleNamespace(status="good"))))
+        app.poll()
+        self.assertEqual(guard.delay, 10)
+        app.status.set.assert_not_called()
+
+        # After 2 minutes share mode expires cleanly and button resets
+        now_holder[0] = 221.0
+        app.last_frame_at = 220.5
+        app.poll()
+        self.assertIsNone(app.share_until)
+        app.share_button.configure.assert_called_with(text="Hiện màn hình 2 phút (cho người bên cạnh xem)")
+
 
 if __name__ == "__main__":
     unittest.main()

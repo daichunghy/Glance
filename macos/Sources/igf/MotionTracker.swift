@@ -23,7 +23,7 @@ private final class HeadphoneMotionAdapter: NSObject, CMHeadphoneMotionManagerDe
         }
 
         AppModel.shared.cameraUnavailableMessage = nil
-        AppModel.shared.isAirPodsConnected = true
+        AppModel.shared.isAirPodsConnected = (motionManager.deviceMotion != nil)
         AppModel.shared.isTrackingActive = true
 
         motionManager.startDeviceMotionUpdates(to: .main) { [weak self] motion, error in
@@ -56,6 +56,11 @@ private final class HeadphoneMotionAdapter: NSObject, CMHeadphoneMotionManagerDe
 
     func stopTracking() {
         motionManager.stopDeviceMotionUpdates()
+        baselineYaw = nil
+        smoothedAngle = 0.0
+        AppModel.shared.isAirPodsConnected = false
+        AppModel.shared.isTrackingActive = false
+        AppModel.shared.clearProtection()
     }
 
     func calibrateCenter() {

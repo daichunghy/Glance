@@ -39,10 +39,10 @@
   <link rel="preload" as="image" href="assets/product/macbook-front.webp" type="image/webp" fetchpriority="high">
 
   <!-- Stylesheet & Scripts -->
-  <link rel="stylesheet" href="styles.css?v=1.20.2">
+  <link rel="stylesheet" href="styles.css?v=1.20.3">
   <script src="analytics.js?v=1" defer></script>
-  <script src="script.js?v=1.16.1" defer></script>
-  <script src="download-support.js?v=4" defer></script>
+  <script src="download-support.js?v=5" defer></script>
+  <script src="script.js?v=1.17.0" defer></script>
 
   <!-- Structured Data: SoftwareApplication, FAQPage, Organization, WebSite, BreadcrumbList -->
   <script type="application/ld+json">
@@ -91,9 +91,9 @@
           "availability": "https://schema.org/InStock"
         },
         "description": "Glance là ứng dụng bảo vệ quyền riêng tư màn hình cho Mac & Windows. Tự động nhận diện hướng quay đầu qua Camera Vision hoặc cảm biến chuyển động AirPods để làm mờ màn hình, chống nhìn trộm khi làm việc tại quán cafe, văn phòng hoặc nơi công cộng. Xử lý 100% on-device không lưu hình ảnh.",
-        "downloadUrl": "https://glance-privacy.vercel.app/assets/product/Glance-macOS-1.0.2.zip",
-        "softwareVersion": "1.0.2",
-        "fileSize": "3.0MB",
+        "downloadUrl": "https://glance-privacy.vercel.app/assets/product/Glance-macOS-1.0.3.zip",
+        "softwareVersion": "1.0.3",
+        "fileSize": "3.1MB",
         "image": "https://glance-privacy.vercel.app/assets/product/glance-icon.png",
         "screenshot": [
           "https://glance-privacy.vercel.app/assets/product/macbook-front.webp",
@@ -490,10 +490,11 @@
         <img class="download-icon" src="assets/product/glance-icon.png" alt="Biểu tượng ứng dụng Glance Screen Privacy" width="82" height="82" loading="lazy">
         <h2 id="download-title">Tải Glance</h2>
         <div class="download-options">
-          <a class="button download-mac" href="/assets/product/Glance-macOS-1.0.2.zip" download>Tải cho Mac (Apple Silicon &amp; Intel)</a>
-          <a class="button download-windows" href="/assets/product/Glance-Windows.zip" download>Tải cho Windows</a>
+          <a class="button download-mac" href="/assets/product/Glance-macOS-1.0.3.zip" download>Tải cho Mac (Apple Silicon &amp; Intel)</a>
+          <a class="button download-windows" href="/assets/product/Glance-Windows.zip" download>Tải cho Windows (Glance.exe)</a>
         </div>
-        <p class="requirements" id="download-requirements">Mac · macOS 13 trở lên · Apple Silicon &amp; Intel</p>
+        <p class="requirements" id="download-requirements">Phiên bản 1.0.3 · Tự động nhận diện máy Mac, Windows &amp; Linux</p>
+        <p class="requirements"><a class="text-link download-linux" href="https://github.com/daichunghy/Glance/tree/main/linux" target="_blank" rel="noopener noreferrer">Dùng Linux? Xem hướng dẫn cài trên GitHub ↗</a></p>
         <div class="support-strip" aria-label="Ủng hộ phát triển Glance">
           <div class="support-strip-copy">
             <strong>Dùng thấy ổn? Mời mình ly cà phê</strong>
@@ -506,7 +507,7 @@
             <summary>Cài đặt trên Mac</summary>
             <div class="install-visual mac-install-visual" aria-hidden="true"><div class="install-file"><img src="assets/product/glance-icon.png" width="72" height="72" alt="Biểu tượng Glance.app"><span>Glance.app</span></div><svg viewBox="0 0 60 20"><path d="M2 10h50m-7-7 7 7-7 7"/></svg><div class="install-folder"><div><span>⌘</span></div><span>Ứng dụng</span></div></div>
             <ol>
-              <li>Mở <strong>Glance-macOS-1.0.2.zip</strong> trong thư mục Tải về và kéo <strong>Glance.app</strong> vào <strong>Ứng dụng</strong>.</li>
+              <li>Mở <strong>Glance-macOS-1.0.3.zip</strong> trong thư mục Tải về và kéo <strong>Glance.app</strong> vào <strong>Ứng dụng</strong>.</li>
               <li><strong>Mở lần đầu trên macOS:</strong> nếu hệ thống hỏi xác minh, vào <strong>Cài đặt hệ thống → Quyền riêng tư &amp; Bảo mật → Vẫn mở</strong>, rồi cấp quyền Camera.</li>
             </ol>
             <div class="trust-anchor">
@@ -544,9 +545,26 @@
         <div class="updates-timeline">
           <article class="update-entry">
             <div class="update-entry-meta">
+              <time class="update-entry-date" datetime="2026-12-04">4 tháng 12, 2026</time>
+              <h3 class="update-version">Phiên bản 1.0.3</h3>
+              <span class="update-badge">Mới nhất</span>
+            </div>
+            <div class="update-entry-body">
+              <p class="update-entry-title">Tự nhận diện hệ điều hành khi tải &amp; sửa lỗi ổn định trên Mac, Windows, Linux</p>
+              <ul class="update-points">
+                <li><span class="update-tag">Tải xuống</span><span>Tự động nhận diện máy Mac (Apple Silicon/Intel), Windows, Linux hoặc điện thoại trên mọi trang để ưu tiên đúng bộ cài đặt và hướng dẫn tương ứng.</span></li>
+                <li><span class="update-tag">Mac</span><span>Sửa lỗi không tự làm mờ lại khi rời bàn sau chế độ chia sẻ 2 phút; tách riêng trạng thái cuộc gọi video và camera bị gián đoạn; phím tắt <strong>Option + Shift + P / S</strong> không còn trùng với tổ hợp có Cmd/Ctrl; tự tắt làm mờ khi tháo AirPods.</span></li>
+                <li><span class="update-tag">Windows</span><span>Giữ nguyên thông báo khi bật chế độ hiện màn hình 2 phút và cho phép bấm lại để bật bảo vệ sớm; lưu trạng thái bật/tắt Cảnh báo tư thế và áp dụng ngay thời gian chờ mới.</span></li>
+                <li><span class="update-tag">Ứng dụng</span><span>Lưu thiết lập Cảnh báo tư thế qua các lần mở lại và thêm mục <strong>Ủng hộ Glance</strong> gọn nhẹ trong bảng cài đặt.</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="update-entry">
+            <div class="update-entry-meta">
               <time class="update-entry-date" datetime="2026-11-12">12 tháng 11, 2026</time>
               <h3 class="update-version">Phiên bản 1.0.2</h3>
-              <span class="update-badge">Mới nhất</span>
+              <span class="update-badge subtle">Phát hành</span>
             </div>
             <div class="update-entry-body">
               <p class="update-entry-title">Tương thích nhiều máy Mac, Windows hơn &amp; ổn định camera</p>

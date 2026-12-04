@@ -43,15 +43,23 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
     }
     
     private func setupObservers() {
-        Publishers.CombineLatest3(AppModel.shared.$isLookingAway, AppModel.shared.$isEnabled, AppModel.shared.$isVideoCallActive)
+        Publishers.CombineLatest4(
+            AppModel.shared.$isLookingAway,
+            AppModel.shared.$isEnabled,
+            AppModel.shared.$isVideoCallActive,
+            AppModel.shared.$shareUntil
+        )
             .receive(on: RunLoop.main)
-            .sink { [weak self] isLookingAway, isEnabled, isVideoCall in
+            .sink { [weak self] isLookingAway, isEnabled, isVideoCall, shareUntil in
                 MainActor.assumeIsolated {
                     guard let button = self?.statusItem.button else { return }
+                    let isSharing = shareUntil.map { Date() < $0 } ?? false
                     
                     let iconName: String
                     if !isEnabled {
                         iconName = "shield.slash"
+                    } else if isSharing {
+                        iconName = "person.2.wave.2"
                     } else if isVideoCall {
                         iconName = "video.slash.fill"
                     } else if isLookingAway {

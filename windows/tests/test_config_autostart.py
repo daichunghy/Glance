@@ -45,6 +45,7 @@ class ConfigAndAutostartTests(unittest.TestCase):
         self.assertFalse(cfg['autostart'])
         self.assertFalse(cfg['auto_camera'])
         self.assertTrue(cfg['minimize_on_close'])
+        self.assertFalse(cfg['posture_enabled'])
 
     def test_launch_command_frozen_vs_script(self):
         get_launch_command = self.namespace['get_launch_command']

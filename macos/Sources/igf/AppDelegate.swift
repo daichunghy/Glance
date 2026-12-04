@@ -45,6 +45,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     
     private func setupAppSwitchMonitoring() {
         let callBundleIDs = Self.videoCallBundleIDs
+        if let frontmost = NSWorkspace.shared.frontmostApplication,
+           let bundleID = frontmost.bundleIdentifier {
+            AppModel.shared.setVideoAppFrontmost(callBundleIDs.contains(bundleID))
+        }
         appActivationObserver = NSWorkspace.shared.notificationCenter.addObserver(
             forName: NSWorkspace.didActivateApplicationNotification,
             object: nil,
@@ -55,23 +59,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 let isVideoApp = callBundleIDs.contains(bundleID)
                 let appName = app.localizedName ?? bundleID
                 Task { @MainActor in
-                    if AppModel.shared.isVideoCallActive != isVideoApp {
-                        AppModel.shared.isVideoCallActive = isVideoApp
-                        if isVideoApp {
-                            print("[Glance] Video call app frontmost (\(appName)). Auto-pausing Glance.")
-                        }
+                    AppModel.shared.setVideoAppFrontmost(isVideoApp)
+                    if isVideoApp {
+                        print("[Glance] Video call app frontmost (\(appName)). Auto-pausing Glance.")
                     }
                 }
             }
         }
     }
     
-    private nonisolated static func matchesHotkeyAction(_ event: NSEvent) -> UInt16? {
-        guard event.modifierFlags.contains([.option, .shift]) else { return nil }
-        if event.keyCode == 35 || event.keyCode == 1 {
-            return event.keyCode
+    nonisolated static func matchesHotkeyAction(modifiers: NSEvent.ModifierFlags, keyCode: UInt16) -> UInt16? {
+        let activeModifiers = modifiers.intersection([.command, .control, .option, .shift])
+        guard activeModifiers == [.option, .shift] else { return nil }
+        if keyCode == 35 || keyCode == 1 {
+            return keyCode
         }
         return nil
+    }
+
+    private nonisolated static func matchesHotkeyAction(_ event: NSEvent) -> UInt16? {
+        matchesHotkeyAction(modifiers: event.modifierFlags, keyCode: event.keyCode)
     }
 
     private func triggerHotkey(keyCode: UInt16) {
@@ -79,8 +86,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             AppModel.shared.isEnabled.toggle()
             print("[Glance] Toggled protection via hotkey: \(AppModel.shared.isEnabled)")
         } else if keyCode == 1 {
-            AppModel.shared.startShareMode()
-            print("[Glance] Share mode on for 2 minutes")
+            AppModel.shared.toggleShareMode()
+            print("[Glance] Share mode toggled: \(AppModel.shared.isSharing)")
         }
     }
 
