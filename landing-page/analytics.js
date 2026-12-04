@@ -7,6 +7,9 @@
     if (!name) return;
     try {
       window.va('event', data && typeof data === 'object' ? { name, data } : { name });
+      if (window.bizPulse && typeof window.bizPulse.track === 'function') {
+        window.bizPulse.track(name, data && typeof data === 'object' ? data : {});
+      }
     } catch {
       // Never block user interactions on analytics failures.
     }
