@@ -6,6 +6,16 @@ Glance blurs or covers your screen when you look away or leave your desk, and cl
 
 Glance runs on macOS, Windows and Linux. All processing happens on your own machine.
 
+## Get Glance
+
+| Platform | Start here | What to expect |
+| --- | --- | --- |
+| macOS 13+ (Apple silicon and Intel) | Open [v1.0.3 on GitHub Releases](https://github.com/daichunghy/Glance/releases/tag/v1.0.3), download `Glance-macOS-1.0.3.zip`, unzip it, and open `Glance.app`. | The app lives in the menu bar. Allow camera access for camera-based protection. AirPods head tracking requires macOS 14+. |
+| Windows 10/11 (64-bit) | From the same release, download `Glance-Windows.zip`, unzip it, and run `Glance.exe`. | Choose a camera and turn protection on. Physical webcam compatibility has not been verified. |
+| Linux | [Run from source](#linux). | No Linux binary is attached to this release. |
+
+To compile or develop Glance, use [Build and run](#build-and-run).
+
 ## How it works
 
 Each build reads frames from the webcam at low resolution and looks for a face rectangle. macOS uses the Vision framework (`VNDetectFaceRectanglesRequest`). The Windows and Linux builds use the OpenCV Haar cascade at 320 pixels wide and about 8 frames per second, slowing down when nothing in the scene changes.
@@ -126,11 +136,10 @@ Windows currently passes 28 tests (posture, presence guard and screen cover). Li
 
 ## Project status
 
-The macOS build is the most complete of the three. It is a native menu bar app with camera and AirPods input, side or full screen blur, and the share mode shortcut. The Windows and Linux builds run from source and have not been verified on real hardware yet, so expect rough edges there. Posture Guard code is in `main` on all three platforms but is not in a stable release. There are no packaged downloads yet.
+The macOS app is the most mature. GitHub Releases provides ZIP downloads for macOS and Windows; Linux runs from source. Windows and Linux have not been verified on real hardware yet. See the release notes for what is included in each packaged version.
 
 ## Roadmap
 
-- First stable release on macOS
 - Windows and Linux verified on real hardware
 - Posture Guard in a stable release
 - Signed and notarized macOS build
@@ -151,4 +160,4 @@ MIT. Copyright 2026 Chung Hy Dai. See [LICENSE](LICENSE).
 
 ## Tóm tắt tiếng Việt
 
-Glance là phần mềm chống nhìn trộm màn hình cho macOS, Windows và Linux. Khi bạn quay mặt đi hoặc rời bàn, Glance làm mờ hoặc che màn hình, và mở lại khi bạn quay lại. Mọi xử lý đều chạy trên máy của bạn: khung hình không được lưu, không được gửi đi đâu, và camera chỉ đo vị trí khuôn mặt chứ không nhận diện danh tính. Tính năng Posture Guard dùng cùng camera để nhắc khi bạn gù lưng hoặc đưa đầu ra trước quá lâu; tính năng này mặc định tắt và cần bạn tự căn chỉnh tư thế chuẩn. Bản macOS hoàn thiện nhất, bản Windows và Linux chưa được kiểm chứng trên máy thật, và Posture Guard chưa có trong bản phát hành ổn định.
+Glance là phần mềm chống nhìn trộm màn hình cho macOS, Windows và Linux. Khi bạn quay mặt đi hoặc rời bàn, Glance làm mờ hoặc che màn hình, và mở lại khi bạn quay lại. Mọi xử lý đều chạy trên máy của bạn: khung hình không được lưu, không được gửi đi đâu, và camera chỉ đo vị trí khuôn mặt chứ không nhận diện danh tính. Tính năng Posture Guard dùng cùng camera để nhắc khi bạn gù lưng hoặc đưa đầu ra trước quá lâu; tính năng này mặc định tắt và cần bạn tự căn chỉnh tư thế chuẩn. Bản macOS hoàn thiện nhất. Mục Releases có bản tải cho macOS và Windows; Linux chạy từ mã nguồn. Bản Windows và Linux chưa được kiểm chứng trên máy thật.
