@@ -11,7 +11,7 @@ Glance runs on macOS, Windows and Linux. All processing happens on your own mach
 | Platform | Start here | What to expect |
 | --- | --- | --- |
 | macOS 13+ (Apple silicon and Intel) | Open [v1.0.3 on GitHub Releases](https://github.com/daichunghy/Glance/releases/tag/v1.0.3), download `Glance-macOS-1.0.3.zip`, unzip it, and open `Glance.app`. | The app lives in the menu bar. Allow camera access for camera-based protection. AirPods head tracking requires macOS 14+. |
-| Windows 10/11 (64-bit) | From the same release, download `Glance-Windows.zip`, unzip it, and run `Glance.exe`. | Choose a camera and turn protection on. Physical webcam compatibility has not been verified. |
+| Windows 10/11 (64-bit) | [Run from source](#windows) for testing. The `Glance-Windows.zip` asset is available but has a known camera initialization defect. | Do not rely on v1.0.3 for screen privacy. A packaging fix is being tested in [#1](https://github.com/daichunghy/Glance/pull/1); physical webcam compatibility remains unverified. |
 | Linux | [Run from source](#linux). | No Linux binary is attached to this release. |
 
 To compile or develop Glance, use [Build and run](#build-and-run).
@@ -136,7 +136,7 @@ Windows currently passes 28 tests (posture, presence guard and screen cover). Li
 
 ## Project status
 
-The macOS app is the most mature. GitHub Releases provides ZIP downloads for macOS and Windows; Linux runs from source. Windows and Linux have not been verified on real hardware yet. See the release notes for what is included in each packaged version.
+The macOS app is the most mature. GitHub Releases provides ZIP downloads for macOS and Windows; Linux runs from source. The v1.0.3 Windows executable has a known camera initialization defect; do not rely on it for screen privacy. Windows and Linux have not been verified on real hardware yet. See the release notes for what is included in each packaged version.
 
 ## Roadmap
 
@@ -160,4 +160,4 @@ MIT. Copyright 2026 Chung Hy Dai. See [LICENSE](LICENSE).
 
 ## Tóm tắt tiếng Việt
 
-Glance là phần mềm chống nhìn trộm màn hình cho macOS, Windows và Linux. Khi bạn quay mặt đi hoặc rời bàn, Glance làm mờ hoặc che màn hình, và mở lại khi bạn quay lại. Mọi xử lý đều chạy trên máy của bạn: khung hình không được lưu, không được gửi đi đâu, và camera chỉ đo vị trí khuôn mặt chứ không nhận diện danh tính. Tính năng Posture Guard dùng cùng camera để nhắc khi bạn gù lưng hoặc đưa đầu ra trước quá lâu; tính năng này mặc định tắt và cần bạn tự căn chỉnh tư thế chuẩn. Bản macOS hoàn thiện nhất. Mục Releases có bản tải cho macOS và Windows; Linux chạy từ mã nguồn. Bản Windows và Linux chưa được kiểm chứng trên máy thật.
+Glance là phần mềm chống nhìn trộm màn hình cho macOS, Windows và Linux. Khi bạn quay mặt đi hoặc rời bàn, Glance làm mờ hoặc che màn hình, và mở lại khi bạn quay lại. Mọi xử lý đều chạy trên máy của bạn: khung hình không được lưu, không được gửi đi đâu, và camera chỉ đo vị trí khuôn mặt chứ không nhận diện danh tính. Tính năng Posture Guard dùng cùng camera để nhắc khi bạn gù lưng hoặc đưa đầu ra trước quá lâu; tính năng này mặc định tắt và cần bạn tự căn chỉnh tư thế chuẩn. Bản macOS hoàn thiện nhất. Mục Releases có bản tải cho macOS và Windows; Linux chạy từ mã nguồn. Bản Windows v1.0.3 có lỗi khởi tạo camera đã được ghi nhận; không nên dựa vào bản này để bảo vệ màn hình. Bản Windows và Linux chưa được kiểm chứng trên máy thật.
