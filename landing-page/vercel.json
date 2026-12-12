@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/assets/product/Glance-Windows.zip",
       "destination": "https://github.com/daichunghy/Glance/releases/latest/download/Glance-Windows.zip",
       "permanent": false

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08090c">
   <title>Phần mềm chống nhìn trộm màn hình Windows &amp; laptop | Glance</title>
-  <meta name="description" content="Phần mềm chống nhìn trộm màn hình Windows 10/11 &amp; laptop miễn phí: tự động làm mờ khi bạn rời bàn làm việc, xử lý camera 100% trên thiết bị, tải bản Glance.exe dùng ngay.">
+  <meta name="description" content="Glance cho Windows 10/11: cách che màn hình, so sánh với miếng dán riêng tư và lưu ý lỗi camera ở v1.0.3. Tải bản thử hoặc dùng Windows + L để khóa máy.">
   <meta name="author" content="Dai Chung Hy">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://glance-privacy.vercel.app/bao-ve-man-hinh-windows.html">
@@ -15,14 +15,14 @@
   <meta property="og:site_name" content="Glance Screen Privacy">
   <meta property="og:url" content="https://glance-privacy.vercel.app/bao-ve-man-hinh-windows.html">
   <meta property="og:title" content="Phần mềm chống nhìn trộm màn hình Windows &amp; laptop | Glance">
-  <meta property="og:description" content="Tự động che màn hình laptop Windows 10/11 khi bạn rời bàn làm việc. Miễn phí, đóng gói sẵn Glance.exe không cần cài Python.">
+  <meta property="og:description" content="Glance cho Windows 10/11: cách che màn hình, so sánh với miếng dán riêng tư và lưu ý lỗi camera ở v1.0.3. Tải bản thử hoặc dùng Windows + L để khóa máy.">
   <meta property="og:image" content="https://glance-privacy.vercel.app/assets/product/og-glance.jpg">
   <meta property="og:locale" content="vi_VN">
   <meta property="article:published_time" content="2026-12-03T00:00:00+07:00">
   <meta property="article:modified_time" content="2026-12-03T00:00:00+07:00">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Phần mềm chống nhìn trộm màn hình Windows &amp; laptop | Glance">
-  <meta name="twitter:description" content="Tự động làm mờ màn hình laptop Windows 10/11 khi rời bàn làm việc, kèm so sánh với miếng dán riêng tư.">
+  <meta name="twitter:description" content="Glance cho Windows 10/11: cách che màn hình, so sánh với miếng dán riêng tư và lưu ý lỗi camera ở v1.0.3. Tải bản thử hoặc dùng Windows + L để khóa máy.">
   <meta name="twitter:image" content="https://glance-privacy.vercel.app/assets/product/og-glance.jpg">
   <link rel="stylesheet" href="styles.css?v=1.20.3">
   <link rel="stylesheet" href="seo-article.css?v=1">
@@ -48,7 +48,7 @@
         "applicationCategory": "SecurityApplication",
         "applicationSubCategory": "Screen Privacy Utility",
         "softwareVersion": "1.0.3",
-        "description": "Phần mềm chống nhìn trộm và tự động che màn hình cho laptop Windows 10/11 64-bit. Xử lý webcam hoàn toàn trên thiết bị, đóng gói sẵn tệp chạy độc lập Glance.exe.",
+        "description": "Ứng dụng miễn phí thử nghiệm làm mờ màn hình cho Windows 10/11 64-bit. Xử lý webcam trên thiết bị. Bản v1.0.3 có lỗi khởi tạo camera đã được ghi nhận.",
         "downloadUrl": "https://glance-privacy.vercel.app/assets/product/Glance-Windows.zip",
         "image": "https://glance-privacy.vercel.app/assets/product/og-glance.jpg",
         "offers": {
@@ -101,7 +101,7 @@
             "name": "Windows SmartScreen báo xác minh khi mở Glance.exe lần đầu thì xử lý thế nào?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Do ứng dụng mã nguồn mở độc lập chưa ký chứng chỉ thương mại của Microsoft, SmartScreen có thể hiện cảnh báo bảo vệ. Bạn chỉ cần bấm More info (Thêm thông tin) rồi chọn Run anyway (Vẫn chạy)."
+              "text": "SmartScreen có thể cảnh báo khi tệp chưa được xác minh. Hãy kiểm tra nguồn tải trên GitHub và không bỏ qua cảnh báo nếu bạn chưa xác minh được tệp."
             }
           }
         ]
@@ -131,9 +131,13 @@
     <article>
       <header class="seo-article-header">
         <h1>Phần mềm chống nhìn trộm màn hình Windows &amp; laptop: Glance hoạt động ra sao?</h1>
-        <p class="seo-article-lead">Khi làm việc trên laptop Windows tại văn phòng mở, thư viện hay quán cà phê, chỉ một lần rời bàn uống nước cũng đủ khiến tài liệu nội bộ, bảng lương hay tin nhắn cá nhân lộ ra. Glance giúp tự động che tối màn hình ngay khi webcam không còn thấy bạn trước máy.</p>
-        <p class="seo-byline">Tác giả <a href="https://github.com/daichunghy">Dai Chung Hy</a> · Cập nhật <time datetime="2026-12-03">3 tháng 12, 2026</time></p>
+        <p class="seo-article-lead">Khi làm việc trên laptop Windows tại văn phòng mở, thư viện hay quán cà phê, chỉ một lần rời bàn uống nước cũng đủ khiến tài liệu nội bộ, bảng lương hay tin nhắn cá nhân lộ ra. Khi camera hoạt động, Glance có thể tự che màn hình khi bạn rời bàn.</p>
+        <p class="seo-byline">Tác giả <a href="https://github.com/daichunghy">Dai Chung Hy</a> · Cập nhật <time datetime="2026-12-12">12 tháng 12, 2026</time></p>
       </header>
+
+      <aside class="seo-takeaway" id="luu-y-windows" aria-label="Lưu ý bản Windows">
+        <strong>Lưu ý cho Windows:</strong> Bản Glance v1.0.3 có lỗi khởi tạo camera đã được ghi nhận. Đừng dựa vào bản này để bảo vệ thông tin trên màn hình. Dùng <strong>Windows + L</strong> để khóa máy khi rời bàn. <a href="https://github.com/daichunghy/Glance/releases/tag/v1.0.3">Xem bản phát hành trên GitHub</a>.
+      </aside>
 
       <aside class="seo-takeaway" aria-label="Tóm tắt">
         <strong>Tóm tắt:</strong> Glance cho Windows 10/11 là phần mềm miễn phí, mã nguồn mở MIT, đóng gói sẵn tệp chạy <strong>Glance.exe</strong>. Ứng dụng dùng webcam trên máy để nhận diện khi bạn rời khỏi bàn làm việc và phủ lớp che màn hình tùy chỉnh độ mờ. Hình ảnh webcam xử lý hoàn toàn trên thiết bị.
@@ -156,12 +160,12 @@
       </section>
 
       <section>
-        <h2>Cách cài đặt và bật bảo vệ trên Windows 10/11 trong 1 phút</h2>
+        <h2>Cách thử Glance trên Windows 10/11</h2>
         <p>Bản phát hành Windows đã tích hợp toàn bộ thư viện cần thiết vào một gói duy nhất, phù hợp cho cả máy văn phòng không có quyền cài công cụ lập trình.</p>
         <ol class="seo-steps">
           <li><strong>Tải gói cài đặt.</strong> Nhấn tải về tệp <strong>Glance-Windows.zip</strong> (64-bit cho Windows 10 và Windows 11).</li>
           <li><strong>Giải nén thư mục.</strong> Nhấp chuột phải vào tệp vừa tải, chọn <strong>Extract All... (Trích xuất tất cả)</strong> vào một thư mục cố định.</li>
-          <li><strong>Mở Glance.exe.</strong> Bấm đúp vào <strong>Glance.exe</strong>. Nếu Windows SmartScreen hiện thông báo, chọn <strong>More info (Thêm thông tin) → Run anyway (Vẫn chạy)</strong>.</li>
+          <li><strong>Mở Glance.exe.</strong> Bấm đúp vào <strong>Glance.exe</strong>. Nếu SmartScreen hiện cảnh báo, hãy kiểm tra lại nguồn tải và không bỏ qua cảnh báo nếu anh/chị chưa xác minh được tệp.</li>
           <li><strong>Bật camera bảo vệ.</strong> Nhấn <strong>Bật camera</strong> trong ứng dụng và cho phép Windows truy cập webcam. Bạn có thể chọn thời gian chờ (3–30 giây), mức che (60–95%) và tùy chọn khởi động cùng Windows.</li>
         </ol>
         <p>Nếu bạn dùng song song cả máy Mac, xem thêm <a href="bao-ve-man-hinh-macbook.html">hướng dẫn bảo vệ màn hình MacBook</a> hoặc quay về <a href="./">trang chủ Glance</a> để xem toàn bộ tính năng.</p>
@@ -180,11 +184,11 @@
         <details><summary>Glance cho Windows hỗ trợ phiên bản nào và có cần cài Python không?</summary><p>Glance hỗ trợ Windows 10 và Windows 11 bản 64-bit. Gói tải về đã đóng gói sẵn tệp chạy Glance.exe nên bạn chỉ cần giải nén và mở trực tiếp, không cần cài Python.</p></details>
         <details><summary>Đang họp trực tuyến, xem video toàn màn hình hoặc gõ văn bản có bị che nhầm không?</summary><p>Không. Glance giữ màn hình rõ khi phát hiện thao tác bàn phím hoặc chuột, tự tạm ngừng khi có cửa sổ toàn màn hình và giữ nguyên trạng thái nếu webcam bị che tối hoặc đang dùng cho ứng dụng khác.</p></details>
         <details><summary>Glance có gửi hình ảnh webcam ra ngoài Internet không?</summary><p>Không. Mọi tính toán nhận diện sự hiện diện đều diễn ra trên thiết bị của bạn, không lưu ảnh và không tải dữ liệu lên máy chủ.</p></details>
-        <details><summary>Windows SmartScreen báo xác minh khi mở Glance.exe lần đầu thì làm sao?</summary><p>Đây là cảnh báo mặc định với phần mềm mã nguồn mở chưa mua chứng chỉ ký số thương mại. Bạn chọn More info (Thêm thông tin) rồi bấm Run anyway (Vẫn chạy), hoặc tự kiểm tra mã nguồn trên GitHub.</p></details>
+        <details><summary>Windows SmartScreen báo xác minh khi mở Glance.exe lần đầu thì làm sao?</summary><p>SmartScreen có thể cảnh báo khi tệp chưa được xác minh. Hãy kiểm tra nguồn tải trên GitHub và không bỏ qua cảnh báo nếu bạn chưa xác minh được tệp.</p></details>
       </section>
 
       <aside class="seo-article-cta">
-        <h2>Tải Glance miễn phí cho Windows 10/11</h2>
+        <h2>Tải bản Glance cho Windows để thử</h2>
         <p>Đóng gói sẵn Glance.exe (64-bit), không quảng cáo, xử lý 100% trên thiết bị.</p>
         <a class="button" href="/assets/product/Glance-Windows.zip" download>Tải Glance cho Windows</a>
       </aside>
