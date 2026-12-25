@@ -21,9 +21,9 @@ if (fs.existsSync(envPath)) {
   });
 }
 
-const PAYOS_CLIENT_ID = process.env.PAYOS_CLIENT_ID || '67649131-5fa0-4271-aee3-098127cd96b3';
-const PAYOS_API_KEY = process.env.PAYOS_API_KEY || '850357a1-e55a-4b7a-b4bf-0d3482f46ba0';
-const PAYOS_CHECKSUM_KEY = process.env.PAYOS_CHECKSUM_KEY || 'dea16585b9b9a7bef274753e0cc7bb83f02a518f68f4dc2f7471ae3404a065cf';
+const PAYOS_CLIENT_ID = process.env.PAYOS_CLIENT_ID || '';
+const PAYOS_API_KEY = process.env.PAYOS_API_KEY || '';
+const PAYOS_CHECKSUM_KEY = process.env.PAYOS_CHECKSUM_KEY || '';
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const BASE_URL = process.env.BASE_URL || `http://localhost:${PORT}`;
 const PRICE_AMOUNT = parseInt(process.env.PRICE_AMOUNT || '20000', 10);

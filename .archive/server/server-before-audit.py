@@ -45,9 +45,9 @@ def load_env():
 load_env()
 
 # Configuration
-PAYOS_CLIENT_ID = os.environ.get("PAYOS_CLIENT_ID", "67649131-5fa0-4271-aee3-098127cd96b3")
-PAYOS_API_KEY = os.environ.get("PAYOS_API_KEY", "850357a1-e55a-4b7a-b4bf-0d3482f46ba0")
-PAYOS_CHECKSUM_KEY = os.environ.get("PAYOS_CHECKSUM_KEY", "dea16585b9b9a7bef274753e0cc7bb83f02a518f68f4dc2f7471ae3404a065cf")
+PAYOS_CLIENT_ID = os.environ.get("PAYOS_CLIENT_ID", "")
+PAYOS_API_KEY = os.environ.get("PAYOS_API_KEY", "")
+PAYOS_CHECKSUM_KEY = os.environ.get("PAYOS_CHECKSUM_KEY", "")
 PORT = int(os.environ.get("PORT", 3000))
 BASE_URL = os.environ.get("BASE_URL", f"http://localhost:{PORT}")
 PRICE_AMOUNT = int(os.environ.get("PRICE_AMOUNT", 20000))
