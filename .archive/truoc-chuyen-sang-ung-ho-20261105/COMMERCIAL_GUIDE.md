@@ -12,9 +12,9 @@ Kênh thanh toán đã được kết nối trực tiếp với tài khoản Pay
 * **Ngân hàng thụ hưởng:** MB Bank (Ngân hàng TMCP Quân Đội - BIN: `970422`)
 * **Số tài khoản định danh:** `VQRQANHZY3760`
 * **Giá bán niêm yết:** `20.000 VNĐ` / trọn đời (1 máy)
-* **Client ID:** `67649131-5fa0-4271-aee3-098127cd96b3`
-* **API Key:** `850357a1-e55a-4b7a-b4bf-0d3482f46ba0`
-* **Checksum Key:** `dea16585b9b9a7bef274753e0cc7bb83f02a518f68f4dc2f7471ae3404a065cf`
+* **Client ID:** `<removed>`
+* **API Key:** `<removed>`
+* **Checksum Key:** `<removed>`
 
 ---
 
